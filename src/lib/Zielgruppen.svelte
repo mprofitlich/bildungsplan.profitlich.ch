@@ -157,4 +157,9 @@
     padding: 0;
     list-style: none;
   }
+
+  /* Folgen die Ziele direkt auf den Kopf, trennt seine Linie schon; sonst stünden zwei übereinander. */
+  header + ul > :global(li:first-child) {
+    border-top: 0;
+  }
 </style>
