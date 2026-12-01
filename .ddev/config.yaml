@@ -14,11 +14,17 @@ composer_version: "2"
 web_environment: []
 nodejs_version: "22"
 corepack_enable: false
+web_extra_exposed_ports:
+  - name: vite
+    container_port: 5173
+    http_port: 5172
+    https_port: 5173
 hooks:
   pre-start:
-    # Die .env entsteht aus dem 1Password-Environment des Projekts.
-    - exec-host: .ddev/env-from-1password.sh 7ctrl7co6axd6uboskjv7xh72u
-# Ohne das startet ddev trotz gescheitertem Hook, notfalls ohne .env.
+    # Erst in eine Zwischendatei: Scheitert op, bleibt die bisherige .env
+    # stehen, statt durch eine Fehlermeldung ersetzt zu werden.
+    - exec-host: op environment secret list 7ctrl7co6axd6uboskjv7xh72u --reveal --format=dotenv > .env.tmp && mv .env.tmp .env || { rm -f .env.tmp; false; }
+# Ohne das startet ddev trotz gescheitertem Hook.
 fail_on_hook_fail: true
 
 # Key features of DDEV's config.yaml:

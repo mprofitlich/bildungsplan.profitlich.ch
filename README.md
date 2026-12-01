@@ -84,7 +84,7 @@ ddev exec vendor/bin/pint --dirty
 
 Wer sich einloggen darf, steht in der Tabelle `domains` (vorerst `sluz.ch`).
 
-Die `.env` schreibt `ddev start` jedes Mal neu aus dem 1Password-Environment des Projekts (pre-start-Hook in `.ddev/config.yaml`, Skript `.ddev/env-from-1password.sh`). Eine Änderung von Hand hält deshalb nur bis zum nächsten Start; sie gehört nach 1Password. Ist 1Password nicht erreichbar, startet ddev mit der bisherigen `.env`. `.env.example` zeigt die nötigen Schlüssel.
+Die `.env` schreibt `ddev start` jedes Mal neu aus dem 1Password-Environment des Projekts (pre-start-Hook in `.ddev/config.yaml`). Eine Änderung von Hand hält deshalb nur bis zum nächsten Start; sie gehört nach 1Password. Ist 1Password nicht erreichbar, bleibt die bisherige `.env` stehen, und ddev startet nicht. `.env.example` zeigt die nötigen Schlüssel.
 
 Weil die Adresse Punkte enthält, löst das öffentliche DNS von `ddev.site` sie nicht auf. Der erste `ddev start` trägt sie deshalb in `/etc/hosts` ein und fragt dafür nach dem Admin-Passwort; aus einem Terminal starten, nicht aus einem Werkzeug ohne Eingabe.
 
