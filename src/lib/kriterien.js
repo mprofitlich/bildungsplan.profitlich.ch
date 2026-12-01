@@ -1,16 +1,13 @@
-// Die Schlüssel prüft auch der Server (Kurs::KRITERIEN); beide Listen gehören zusammen.
+import { beurteilungskriterien } from './bildungsplan.js';
+
+// Die Schlüssel prüft auch der Server (config/bildungsplaene.php); ein Test vergleicht beide.
 
 /**
- * Die Beurteilungskriterien eines Kurses. Die Bezeichnungen sind fest, den Text dazu
- * schreibt die Lehrperson für jeden Kurs selbst.
+ * Die Beurteilungskriterien eines Kurses im gewählten Bildungsplan. Die Bezeichnungen sind fest,
+ * den Text dazu schreibt die Lehrperson für jeden Kurs selbst.
  * @type {{ id: string, name: string }[]}
  */
-export const KRITERIEN = [
-  { id: 'entwicklung', name: 'Entwicklung/Entwurf' },
-  { id: 'gestaltungskonzept', name: 'Gestaltungskonzept' },
-  { id: 'umsetzung', name: 'Ausführung/Umsetzung' },
-  { id: 'vermittlung', name: 'Vermittlung' },
-];
+export const KRITERIEN = beurteilungskriterien;
 
 /**
  * Alle Kriterien mit Text, fehlende leer; unbekannte Schlüssel fallen weg. Kurse und

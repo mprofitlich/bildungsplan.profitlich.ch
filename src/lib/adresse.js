@@ -1,7 +1,26 @@
 // Laravel liefert die Anwendung unter denselben Pfaden aus (routes/web.php); beide Listen gehören zusammen.
+import { PLAENE, plan } from './bildungsplan.js';
 
 /** Ansichten mit eigenem Pfad; «Kompetenzen» liegt unter `/`, der Kurs unter `/kurs/<kennung>-<slug>`. */
 export const ANSICHTEN = ['uebersicht', 'glossar', 'meine-kurse', 'curriculum', 'hilfe', 'styleguide'];
+
+/**
+ * Anfang aller Pfade eines Bildungsplans: leer für die Vorgabe, sonst `/<id>` (ADR 0004).
+ * @param {string} planId
+ * @returns {string}
+ */
+export function praefix(planId) {
+  return planId === PLAENE[0].id ? '' : `/${planId}`;
+}
+
+/**
+ * Startseite eines Bildungsplans, für das Menü der Bildungspläne.
+ * @param {string} planId
+ * @returns {string}
+ */
+export function startseite(planId) {
+  return praefix(planId) || '/';
+}
 
 /**
  * Lesbarer Teil der Adresse aus einem Titel, etwa `schrift-gestaltung-uebungen`.
@@ -36,15 +55,17 @@ export function kennung(kurs) {
  * Pfad einer Ansicht.
  * @param {string} ansicht
  * @param {import('./kurse.svelte.js').Kurs} [kurs] nur für die Ansicht `kurs`
+ * @param {string} [planId] Vorgabe ist der Bildungsplan dieser Seite.
  * @returns {string}
  */
-export function pfad(ansicht, kurs) {
+export function pfad(ansicht, kurs, planId = plan.id) {
+  const anfang = praefix(planId);
   if (ansicht === 'kurs') {
     const lesbar = slug(kurs.titel);
-    return `/kurs/${kennung(kurs)}${lesbar ? `-${lesbar}` : ''}`;
+    return `${anfang}/kurs/${kennung(kurs)}${lesbar ? `-${lesbar}` : ''}`;
   }
-  if (ANSICHTEN.includes(ansicht)) return `/${ansicht}`;
-  return '/';
+  if (ANSICHTEN.includes(ansicht)) return `${anfang}/${ansicht}`;
+  return anfang || '/';
 }
 
 // Die Kennung vorne im Abschnitt: eine Id mit ihren festen 36 Zeichen oder die führenden Ziffern.
@@ -56,7 +77,10 @@ const KENNUNG = /^([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}|
  * @returns {{ ansicht: string, kennung?: string }} `kennung` fehlt bei `/kurs` ohne Nummer oder Id.
  */
 export function ansichtAus(adresse) {
-  const [teil, kurs] = adresse.split('/').filter(Boolean);
+  const teile = adresse.split('/').filter(Boolean);
+  // Der Bildungsplan vorne im Pfad wählt bildungsplan.js beim Laden; für die Ansicht zählt er nicht.
+  if (PLAENE.slice(1).some((eintrag) => eintrag.id === teile[0])) teile.shift();
+  const [teil, kurs] = teile;
   if (teil === 'kurs') {
     const gefunden = kurs?.match(KENNUNG);
     return gefunden ? { ansicht: 'kurs', kennung: gefunden[1] } : { ansicht: 'kurs' };

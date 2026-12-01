@@ -1,4 +1,13 @@
 {
+  "id": "grafiker",
+  "name": "Grafikerin/Grafiker EFZ",
+  "suchbeispiel": "Moodboard oder b1.1",
+  "beurteilungskriterien": [
+    { "id": "entwicklung", "name": "Entwicklung/Entwurf" },
+    { "id": "gestaltungskonzept", "name": "Gestaltungskonzept" },
+    { "id": "umsetzung", "name": "Ausführung/Umsetzung" },
+    { "id": "vermittlung", "name": "Vermittlung" }
+  ],
   "quelle": {
     "titel": "Bildungsplan zur Verordnung des SBFI vom 16. August 2022 über die berufliche Grundbildung für Grafikerin/Grafiker mit eidgenössischem Fähigkeitszeugnis (EFZ)",
     "stand": "2023-01-01",

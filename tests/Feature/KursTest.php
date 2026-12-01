@@ -5,6 +5,7 @@ namespace Tests\Feature;
 use App\Models\Kurs;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
@@ -171,5 +172,129 @@ class KursTest extends TestCase
             ->assertJson(['imCurriculum' => true]);
         $this->actingAs($kurs->besitzer)->deleteJson("/api/kurse/{$kurs->id}")->assertNoContent();
         $this->assertNull(Kurs::find($kurs->id));
+    }
+
+    #[Test]
+    public function weicht_einer_gleichzeitig_vergebenen_nummer_aus(): void
+    {
+        $ich = User::factory()->create();
+        $einmal = true;
+        // Zwischen Vergabe und Einfügen legt eine andere Anfrage einen Kurs mit derselben Nummer an.
+        // Das Modell erst booten, damit dieser Listener nach dem der Nummernvergabe läuft.
+        new Kurs;
+        Kurs::creating(function (Kurs $kurs) use ($ich, &$einmal) {
+            if (! $einmal) {
+                return;
+            }
+            $einmal = false;
+            DB::table('kurse')->insert([
+                'id' => (string) Str::uuid(), 'nummer' => $kurs->nummer, 'besitzer_id' => $ich->id,
+                'titel' => 'Gleichzeitig', 'beschrieb' => '', 'ziele' => '[]', 'created_at' => now(), 'updated_at' => now(),
+            ]);
+        });
+
+        $this->actingAs($ich)->postJson('/api/kurse', $this->daten())
+            ->assertCreated()
+            ->assertJson(['nummer' => 2]);
+    }
+
+    #[Test]
+    public function ein_kurs_ohne_bildungsplan_gehoert_zur_vorgabe(): void
+    {
+        $ich = User::factory()->create();
+
+        $this->actingAs($ich)->postJson('/api/kurse', $this->daten())
+            ->assertCreated()
+            ->assertJson(['bildungsplan' => 'grafiker', 'herausforderungen' => []]);
+    }
+
+    #[Test]
+    public function legt_einen_kurs_mit_bildungsplan_kriterien_und_herausforderungen_an(): void
+    {
+        $ich = User::factory()->create();
+        $daten = $this->daten([
+            'bildungsplan' => 'ux-ui-designer',
+            'ziele' => ['c2.1'],
+            'kriterien' => ['praesentation' => 'Pitch vor der Klasse'],
+            'herausforderungen' => ['innovation-3', 'innovation-3'],
+        ]);
+
+        $this->actingAs($ich)->postJson('/api/kurse', $daten)
+            ->assertCreated()
+            ->assertJson([
+                'bildungsplan' => 'ux-ui-designer',
+                'kriterien' => ['analyse' => '', 'konzept' => '', 'ausarbeitung' => '', 'praesentation' => 'Pitch vor der Klasse'],
+                'herausforderungen' => ['innovation-3'],
+            ]);
+    }
+
+    #[Test]
+    public function lehnt_kriterien_eines_anderen_bildungsplans_ab(): void
+    {
+        $ich = User::factory()->create();
+
+        $this->actingAs($ich)->postJson('/api/kurse', $this->daten(['bildungsplan' => 'ux-ui-designer', 'kriterien' => ['vermittlung' => 'x']]))
+            ->assertUnprocessable();
+        $this->actingAs($ich)->postJson('/api/kurse', $this->daten(['bildungsplan' => 'erfunden']))
+            ->assertUnprocessable();
+    }
+
+    #[Test]
+    public function der_bildungsplan_eines_kurses_bleibt_beim_speichern(): void
+    {
+        $kurs = Kurs::factory()->create(['bildungsplan' => 'ux-ui-designer']);
+
+        $this->actingAs($kurs->besitzer)
+            ->putJson("/api/kurse/{$kurs->id}", ['titel' => 'x', 'beschrieb' => '', 'ziele' => [], 'version' => 1, 'bildungsplan' => 'grafiker'])
+            ->assertOk()
+            ->assertJson(['bildungsplan' => 'ux-ui-designer']);
+    }
+
+    #[Test]
+    public function behaelt_die_herausforderungen_wenn_ein_alter_stand_ohne_sie_speichert(): void
+    {
+        $kurs = Kurs::factory()->create(['bildungsplan' => 'ux-ui-designer', 'herausforderungen' => ['team-1']]);
+
+        $this->actingAs($kurs->besitzer)
+            ->putJson("/api/kurse/{$kurs->id}", ['titel' => 'x', 'beschrieb' => '', 'ziele' => [], 'version' => 1])
+            ->assertOk()
+            ->assertJson(['herausforderungen' => ['team-1']]);
+    }
+
+    #[Test]
+    public function liefert_nur_die_kurse_des_gewaehlten_bildungsplans(): void
+    {
+        $ich = User::factory()->create();
+        Kurs::factory()->for($ich, 'besitzer')->create(['titel' => 'Typografie']);
+        Kurs::factory()->for($ich, 'besitzer')->create(['titel' => 'Wireframes', 'bildungsplan' => 'ux-ui-designer']);
+
+        $this->actingAs($ich)->getJson('/api/kurse')->assertJsonCount(1)->assertJsonPath('0.titel', 'Typografie');
+        $this->actingAs($ich)->getJson('/api/kurse?bildungsplan=ux-ui-designer')
+            ->assertJsonCount(1)->assertJsonPath('0.titel', 'Wireframes');
+    }
+
+    #[Test]
+    public function der_import_legt_kurse_in_ihrem_bildungsplan_an_und_liefert_die_des_gewaehlten(): void
+    {
+        $ich = User::factory()->create();
+        $ux = $this->daten(['bildungsplan' => 'ux-ui-designer', 'titel' => 'Wireframes']);
+        $grafiker = $this->daten(['titel' => 'Typografie']);
+
+        $this->actingAs($ich)->postJson('/api/kurse/import?bildungsplan=ux-ui-designer', ['kurse' => [$ux, $grafiker]])
+            ->assertJsonCount(1)
+            ->assertJsonPath('0.titel', 'Wireframes');
+        $this->assertSame('grafiker', Kurs::find($grafiker['id'])->bildungsplan);
+    }
+
+    #[Test]
+    public function der_import_uebergeht_einen_leeren_kurs_auch_mit_bildungsplan(): void
+    {
+        $ich = User::factory()->create();
+        $leer = $this->daten(['bildungsplan' => 'ux-ui-designer', 'titel' => 'Neuer Kurs', 'ziele' => [], 'herausforderungen' => []]);
+        $nurHaltung = $this->daten(['bildungsplan' => 'ux-ui-designer', 'titel' => 'Neuer Kurs', 'ziele' => [], 'herausforderungen' => ['team-1']]);
+
+        $this->actingAs($ich)->postJson('/api/kurse/import?bildungsplan=ux-ui-designer', ['kurse' => [$leer, $nurHaltung]])
+            ->assertJsonCount(1)
+            ->assertJsonPath('0.id', $nurHaltung['id']);
     }
 }

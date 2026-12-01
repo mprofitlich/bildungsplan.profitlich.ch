@@ -1,5 +1,7 @@
 <script>
-  import { summeJeKompetenz } from './curriculum.js';
+  import { begriff, haltungen, herausforderungen, plan } from './bildungsplan.js';
+  import { kurseJeHerausforderung, summeJeKompetenz } from './curriculum.js';
+  import Haltungen from './Haltungen.svelte';
   import { KRITERIEN } from './kriterien.js';
   import KursInhalt from './KursInhalt.svelte';
   import ImBildungsplan from './ImBildungsplan.svelte';
@@ -12,6 +14,7 @@
    * @property {string} beschrieb
    * @property {Record<string, string>} kriterien
    * @property {string[]} ziele
+   * @property {string[]} herausforderungen
    * @property {string} besitzer
    */
 
@@ -25,7 +28,7 @@
 
   // Bei jedem Öffnen neu, damit eben freigegebene Kurse dabei sind.
   $effect(() => {
-    anfrage('GET', '/curriculum').then((antwort) => {
+    anfrage('GET', `/curriculum?bildungsplan=${encodeURIComponent(plan.id)}`).then((antwort) => {
       if (antwort.status === 200) curriculum = antwort.daten;
       else fehler = fehlermeldung(antwort);
     });
@@ -58,15 +61,39 @@
       {/each}
     </dl>
   {/if}
+  {#if haltungen.length > 0}
+    <Haltungen kurs={offen} nurGewaehlte />
+  {/if}
   <KursInhalt kurs={offen} />
 {:else}
   <h2 class="titel">Curriculum {curriculum.domain}</h2>
   <p class="leise">
-    Alle Kurse von {curriculum.domain} mit «Im Curriculum zeigen». Die Zahlen summieren die Leistungsziele
-    aller Kurse; ein Ziel in drei Kursen zählt dreimal.
+    Alle Kurse von {curriculum.domain} mit «Im Curriculum zeigen». Die Zahlen summieren die {begriff.mehrzahl}
+    aller Kurse; ein {begriff.einzahl} in drei Kursen zählt dreimal.
   </p>
 
   <ImBildungsplan anzahl={summe} bezug="in allen Kursen des Curriculums" />
+
+  {#if haltungen.length > 0}
+    {@const anzahl = kurseJeHerausforderung(curriculum.kurse, herausforderungen)}
+    <h2>Haltungen</h2>
+    <p class="leise">In wie vielen Kursen jede Herausforderung gewählt ist; leere fehlen im Curriculum.</p>
+    <div class="haltungen">
+      {#each haltungen as haltung (haltung.id)}
+        <div>
+          <h3>{haltung.name}</h3>
+          <ul>
+            {#each haltung.herausforderungen as eintrag (eintrag.id)}
+              <li class:leer={anzahl[eintrag.id] === 0}>
+                <span class="zahl">{anzahl[eintrag.id]}</span>
+                {eintrag.text}
+              </li>
+            {/each}
+          </ul>
+        </div>
+      {/each}
+    </div>
+  {/if}
 
   <h2>Kurse ({curriculum.kurse.length})</h2>
   {#if curriculum.kurse.length === 0}
@@ -78,7 +105,7 @@
           <button class="kurs" onclick={() => oeffnen(kurs)}>{kurs.titel || 'Kurs ohne Titel'}</button>
           <span class="leise">{kurs.besitzer}</span>
           <span class="anzahl">
-            {kurs.ziele.length} {kurs.ziele.length === 1 ? 'Leistungsziel' : 'Leistungsziele'}
+            {kurs.ziele.length} {kurs.ziele.length === 1 ? begriff.einzahl : begriff.mehrzahl}
           </span>
         </li>
       {/each}
@@ -95,6 +122,41 @@
   /* Die Ansicht beginnt am Innenabstand der Seite wie alle anderen. */
   .titel {
     margin-top: 0;
+  }
+
+  .haltungen {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr));
+    gap: var(--abstand) var(--abstand-gross);
+  }
+
+  .haltungen h3 {
+    margin: 0 0 var(--abstand-klein);
+    font-size: 1rem;
+  }
+
+  .haltungen ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .haltungen li {
+    display: flex;
+    gap: var(--abstand-klein);
+    align-items: baseline;
+  }
+
+  .haltungen .zahl {
+    min-width: 1.5em;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+  }
+
+  /* Herausforderungen ohne Kurs fallen auf; sie sind die Lücken des Curriculums. */
+  .haltungen .leer {
+    color: var(--gefahr);
   }
 
   p {

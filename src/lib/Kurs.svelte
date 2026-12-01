@@ -1,5 +1,7 @@
 <script>
+  import { begriff, haltungen } from './bildungsplan.js';
   import Freigabe from './Freigabe.svelte';
+  import Haltungen from './Haltungen.svelte';
   import { konto } from './konto.svelte.js';
   import KursInhalt from './KursInhalt.svelte';
   import { KRITERIEN } from './kriterien.js';
@@ -15,7 +17,7 @@
   const eigener = $derived(!konto.ich || kurs.istBesitzer !== false);
 
   function loeschen() {
-    if (!confirm(`Kurs «${kurs.titel}» mit ${kurs.ziele.length} Leistungszielen löschen?`)) return;
+    if (!confirm(`Kurs «${kurs.titel}» mit ${kurs.ziele.length} ${begriff.dativ} löschen?`)) return;
     kursLoeschen();
     ongeloescht();
   }
@@ -63,6 +65,10 @@
     </label>
   {/each}
 </div>
+
+{#if haltungen.length > 0}
+  <Haltungen {kurs} {gesperrt} />
+{/if}
 
 {#if konto.ich && eigener && kurs.version !== undefined}
   <Freigabe {kurs} />

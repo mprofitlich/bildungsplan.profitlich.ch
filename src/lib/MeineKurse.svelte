@@ -3,9 +3,9 @@
   import { folgen, pfad } from './adresse.js';
   import Einloggen from './Einloggen.svelte';
   import { fassung } from './fassung.svelte.js';
-  import { lernorte, taxonomiestufen, wortlaut, ziel } from './bildungsplan.js';
+  import { begriff, haltungen, lernorte, taxonomiestufen, wortlaut, ziel } from './bildungsplan.js';
   import { konto } from './konto.svelte.js';
-  import { kursAnlegen, sicherung, sicherungEinlesen, sicherungsname, zustand } from './kurse.svelte.js';
+  import { fremderPlan, kursAnlegen, sicherung, sicherungEinlesen, sicherungsname, zustand } from './kurse.svelte.js';
 
   /** `onoeffne` zeigt den aktiven Kurs, nachdem er gewählt oder angelegt wurde. */
   let { onoeffne } = $props();
@@ -63,10 +63,15 @@
       meldung = await sicherungHinzufuegen(await datei.text());
       return;
     }
+    const text = await datei.text();
+    // Vor der Rückfrage, damit niemand das Ersetzen bestätigt, das dann doch nicht geschieht.
+    const fremd = fremderPlan(text);
+    if (fremd) {
+      meldung = `Diese Sicherung gehört zum Bildungsplan ${fremd}. Dort lässt sie sich einlesen.`;
+      return;
+    }
     if (!confirm('Alle Kurse durch den Inhalt der Sicherung ersetzen?')) return;
-    meldung = sicherungEinlesen(await datei.text())
-      ? 'Sicherung eingelesen.'
-      : 'Die Datei ist keine gültige Sicherung.';
+    meldung = sicherungEinlesen(text) ? 'Sicherung eingelesen.' : 'Die Datei ist keine gültige Sicherung.';
   }
 </script>
 
@@ -74,7 +79,7 @@
 <ul class="liste">
   {#each kurse as kurs (kurs.id)}
     {@const zahlen = verteilung(kurs)}
-    <li class:aktiv={kurs.id === zustand.aktiv}>
+    <li class:aktiv={kurs.id === zustand.aktiv} class:schlank={lernorte.length === 0}>
       <div class="name">
         <a class="titel" href={pfad('kurs', kurs)} onclick={(event) => folgen(event, () => oeffnen(kurs.id))}
           >{kurs.titel || 'Kurs ohne Titel'}</a
@@ -88,18 +93,26 @@
         {/if}
       </div>
       <p class="anzahl">
-        {kurs.ziele.length} {kurs.ziele.length === 1 ? 'Leistungsziel' : 'Leistungsziele'}
+        {kurs.ziele.length} {kurs.ziele.length === 1 ? begriff.einzahl : begriff.mehrzahl}
       </p>
       {#each zahlen.lernorte as ort (ort.id)}
         <p class="lernort">{ort.name} {ort.anzahl}</p>
       {/each}
-      <p class="stufen" aria-label="Taxonomiestufen">
-        {#each zahlen.stufen as eintrag (eintrag.stufe)}
-          <span class="stufe" data-stufe={eintrag.stufe} title={eintrag.begriff}
-            >{eintrag.kuerzel} <span class="zahl">{eintrag.anzahl}</span></span
-          >
-        {/each}
-      </p>
+      {#if taxonomiestufen.length > 0}
+        <p class="stufen" aria-label="Taxonomiestufen">
+          {#each zahlen.stufen as eintrag (eintrag.stufe)}
+            <span class="stufe" data-stufe={eintrag.stufe} title={eintrag.begriff}
+              >{eintrag.kuerzel} <span class="zahl">{eintrag.anzahl}</span></span
+            >
+          {/each}
+        </p>
+      {/if}
+      {#if haltungen.length > 0}
+        <p class="anzahl">
+          {kurs.herausforderungen.length}
+          {kurs.herausforderungen.length === 1 ? 'Herausforderung' : 'Herausforderungen'}
+        </p>
+      {/if}
     </li>
   {/each}
 </ul>
@@ -186,6 +199,11 @@
     border-left: 3px solid transparent;
   }
 
+  /* Ohne Lernorte und Taxonomiestufen (UX/UI): Kurs, Leistungskriterien, Herausforderungen. */
+  li.schlank {
+    grid-template-columns: minmax(0, 1fr) 12rem 12rem;
+  }
+
   li.aktiv {
     border-left-color: var(--akzent);
   }
@@ -265,7 +283,8 @@
   }
 
   @media (max-width: 64rem) {
-    li {
+    li,
+    li.schlank {
       grid-template-columns: auto auto 1fr;
       gap: var(--abstand-klein) var(--abstand);
     }

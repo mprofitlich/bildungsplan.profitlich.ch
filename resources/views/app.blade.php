@@ -4,7 +4,8 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" href="data:," />
-    <title>Bildungsplan Grafikerin/Grafiker EFZ</title>
+    {{-- Den Bildungsplan im Titel ergänzt die Anwendung; der Server kennt seinen Namen nicht. --}}
+    <title>Bildungsplan</title>
     @vite('src/main.js')
   </head>
   <body>

@@ -22,10 +22,12 @@ class KursResource extends JsonResource
         return [
             'id' => $this->id,
             'nummer' => $this->nummer,
+            'bildungsplan' => $this->bildungsplan,
             'titel' => $this->titel,
             'beschrieb' => $this->beschrieb,
-            'kriterien' => Kurs::kriterienVon($this->kriterien),
+            'kriterien' => Kurs::kriterienVon($this->kriterien, $this->bildungsplan),
             'ziele' => $this->ziele,
+            'herausforderungen' => $this->herausforderungen ?? [],
             'version' => $this->version,
             'imCurriculum' => $this->im_curriculum,
             'besitzer' => $this->besitzer->email,

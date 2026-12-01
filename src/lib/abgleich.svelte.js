@@ -1,6 +1,15 @@
+import { plan } from './bildungsplan.js';
 import { KRITERIEN } from './kriterien.js';
 import { anfrage, fehlermeldung } from './server.js';
-import { aktiverKurs, lokalenStandVergessen, lokalerStand, sicherungLesen, uebernehmen, zustand } from './kurse.svelte.js';
+import {
+  aktiverKurs,
+  fremderPlan,
+  lokalenStandVergessen,
+  lokalerStand,
+  sicherungLesen,
+  uebernehmen,
+  zustand,
+} from './kurse.svelte.js';
 
 // So lange nach der letzten Änderung, bis gespeichert wird; Tippen löst nicht jedes Mal eine Anfrage aus.
 const WARTEZEIT = 800;
@@ -24,13 +33,16 @@ export const abgleich = $state({ meldung: '' });
 export function inhalt(kurs) {
   // Die Kriterien in fester Reihenfolge, damit die Reihenfolge der Schlüssel nichts als Änderung zählt.
   const kriterien = KRITERIEN.map(({ id }) => kurs.kriterien?.[id] ?? '');
-  return JSON.stringify([kurs.titel, kurs.beschrieb, kriterien, kurs.ziele]);
+  return JSON.stringify([kurs.titel, kurs.beschrieb, kriterien, kurs.ziele, kurs.herausforderungen ?? []]);
 }
 
-/** Der Teil eines Kurses, den Speichern und Einlesen an den Server schicken. */
-function fuerServer({ titel, beschrieb, kriterien, ziele }) {
-  return { titel, beschrieb, kriterien: { ...kriterien }, ziele: [...ziele] };
+/** Der Teil eines Kurses, den Speichern und Einlesen an den Server schicken; den Bildungsplan übernimmt er nur beim Anlegen. */
+function fuerServer({ bildungsplan, titel, beschrieb, kriterien, ziele, herausforderungen = [] }) {
+  return { bildungsplan, titel, beschrieb, kriterien: { ...kriterien }, ziele: [...ziele], herausforderungen: [...herausforderungen] };
 }
+
+/** Abfrage für Listen vom Server: nur die Kurse des Bildungsplans dieser Seite. */
+const NUR_DIESER_PLAN = `?bildungsplan=${encodeURIComponent(plan.id)}`;
 
 /**
  * Vergleicht die Kurse mit dem zuletzt gespeicherten Stand.
@@ -86,6 +98,7 @@ function einsetzen(daten) {
   kurs.beschrieb = daten.beschrieb;
   kurs.kriterien = daten.kriterien;
   kurs.ziele = daten.ziele;
+  kurs.herausforderungen = daten.herausforderungen;
   gespeichert.set(kurs.id, inhalt(kurs));
 }
 
@@ -178,6 +191,23 @@ async function puls() {
   if ((antwort.status === 200 || antwort.status === 423) && finden(kurs.id)) rahmenUebernehmen(kurs, antwort.daten);
 }
 
+/**
+ * Schickt Änderungen, die noch auf ihre Wartezeit warten, sofort ab, etwa beim Neuladen, beim
+ * Wechsel des Bildungsplans oder beim Schliessen des Tabs. Die Antwort kommt nicht mehr an;
+ * `keepalive` sorgt nur dafür, dass die Anfrage das Schliessen der Seite überdauert.
+ */
+function sofortSpeichern() {
+  for (const [id, uhr] of uhren) {
+    clearTimeout(uhr);
+    const kurs = finden(id);
+    if (!kurs) continue;
+    const daten = fuerServer(kurs);
+    if (kurs.version === undefined) anfrage('POST', '/kurse', { id, ...daten }, { keepalive: true });
+    else anfrage('PUT', `/kurse/${id}`, { ...daten, version: kurs.version }, { keepalive: true });
+  }
+  uhren.clear();
+}
+
 function entsperren(kurs, { keepalive = false } = {}) {
   if (!kurs?.sperre?.eigene) return;
   kurs.sperre = null;
@@ -192,10 +222,10 @@ function entsperren(kurs, { keepalive = false } = {}) {
 export async function starten() {
   const lokal = lokalerStand();
   const antwort = lokal
-    ? await anfrage('POST', '/kurse/import', {
+    ? await anfrage('POST', `/kurse/import${NUR_DIESER_PLAN}`, {
         kurse: lokal.kurse.map((kurs) => ({ id: kurs.id, ...fuerServer(kurs) })),
       })
-    : await anfrage('GET', '/kurse');
+    : await anfrage('GET', `/kurse${NUR_DIESER_PLAN}`);
   if (antwort.status !== 200) {
     abgleich.meldung = `Die Kurse konnten nicht geladen werden (${fehlermeldung(antwort)}). Bitte die Seite neu laden.`;
     return false;
@@ -225,7 +255,10 @@ export async function starten() {
   for (const ereignis of ['pointerdown', 'keydown']) {
     addEventListener(ereignis, () => (letzteEingabe = Date.now()), { capture: true, passive: true });
   }
-  addEventListener('pagehide', () => entsperren(aktiverKurs(), { keepalive: true }));
+  addEventListener('pagehide', () => {
+    sofortSpeichern();
+    entsperren(aktiverKurs(), { keepalive: true });
+  });
   setInterval(abfragen, ABFRAGE);
   setInterval(puls, PULS);
   return true;
@@ -282,9 +315,11 @@ export async function personen(suche) {
  * @returns {Promise<string>} Meldung für die Person.
  */
 export async function sicherungHinzufuegen(text) {
+  const fremd = fremderPlan(text);
+  if (fremd) return `Diese Sicherung gehört zum Bildungsplan ${fremd}. Dort lässt sie sich einlesen.`;
   const stand = sicherungLesen(text);
   if (!stand) return 'Die Datei ist keine gültige Sicherung.';
-  const antwort = await anfrage('POST', '/kurse/import', {
+  const antwort = await anfrage('POST', `/kurse/import${NUR_DIESER_PLAN}`, {
     kurse: stand.kurse.map((kurs) => ({ id: kurs.id, ...fuerServer(kurs) })),
   });
   if (antwort.status !== 200) return `Nicht eingelesen: ${fehlermeldung(antwort)}`;

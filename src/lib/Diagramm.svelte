@@ -1,10 +1,10 @@
 <script>
   import { achse } from './achse.js';
-  import { bereiche, wortlaut } from './bildungsplan.js';
+  import { begriff, bereiche, wortlaut } from './bildungsplan.js';
   import { fassung } from './fassung.svelte.js';
 
   /**
-   * Säulendiagramm der Leistungsziele je Handlungskompetenz, gruppiert nach Bereich a bis g.
+   * Säulendiagramm der Leistungsziele je Handlungskompetenz, gruppiert nach Bereich.
    * `anzahl` und `bezug` wie bei der Übersicht; die Übersicht ist zugleich die Tabelle dazu.
    */
   let { anzahl = {}, bezug = 'im Kurs' } = $props();
@@ -13,7 +13,7 @@
   const teilung = $derived(achse(Math.max(0, ...bereiche.flatMap((b) => b.handlungskompetenzen.map(zahl)))));
   // Für Screenreader steht das Diagramm als ein Bild mit allen Werten.
   const beschreibung = $derived(
-    `Leistungsziele ${bezug} je Handlungskompetenz: ` +
+    `${begriff.mehrzahl} ${bezug} je Handlungskompetenz: ` +
       bereiche.flatMap((b) => b.handlungskompetenzen.map((k) => `${k.id} ${zahl(k)}`)).join(', '),
   );
 
@@ -67,7 +67,7 @@
         <div class="hinweis {gezeigt.ausrichtung}" style:left="{gezeigt.links}px">
           <strong>{gezeigt.kompetenz.id}</strong>
           {wortlaut(gezeigt.kompetenz, fassung.id).titel}
-          <span class="wert">{zahl(gezeigt.kompetenz)} {zahl(gezeigt.kompetenz) === 1 ? 'Leistungsziel' : 'Leistungsziele'} {bezug}</span>
+          <span class="wert">{zahl(gezeigt.kompetenz)} {zahl(gezeigt.kompetenz) === 1 ? begriff.einzahl : begriff.mehrzahl} {bezug}</span>
         </div>
       {/if}
     </div>

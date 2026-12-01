@@ -1,17 +1,27 @@
 <script>
   import { fassung } from './fassung.svelte.js';
-  import { arbeitsphasen, wortlaut } from './bildungsplan.js';
+  import { arbeitsphasen, bereiche, wortlaut } from './bildungsplan.js';
   import Text from './Text.svelte';
   import Ziel from './Ziel.svelte';
 
   /**
    * `anker` gibt jedem Abschnitt eine Id, zu der die Übersicht springen kann;
+   * `bereichskopf` zeigt vor der ersten Handlungskompetenz eines Bereichs dessen Beschreibung,
+   * sofern der Bildungsplan sie beim Bereich führt (UX/UI);
    * `suche` hebt die Suchwörter in Titeln, Beschreibungen, Nummern und Zielen hervor.
    */
-  let { gruppen: offiziell, hinweise = {}, anker = false, suche = '' } = $props();
+  let { gruppen: offiziell, hinweise = {}, anker = false, bereichskopf = false, suche = '' } = $props();
 
   const gruppen = $derived(
-    offiziell.map((gruppe) => ({ ...gruppe, kompetenz: wortlaut(gruppe.kompetenz, fassung.id) })),
+    offiziell.map((gruppe, index) => {
+      const bereich = bereiche.find((eintrag) => eintrag.id === gruppe.kompetenz.bereich);
+      const erste = index === 0 || offiziell[index - 1].kompetenz.bereich !== gruppe.kompetenz.bereich;
+      return {
+        ...gruppe,
+        kompetenz: wortlaut(gruppe.kompetenz, fassung.id),
+        bereich: bereichskopf && erste && bereich?.beschreibung ? bereich : null,
+      };
+    }),
   );
 
   /** Liefert die Phasen einer Handlungskompetenz in der Reihenfolge des Workflows. */
@@ -21,18 +31,38 @@
 </script>
 
 {#each gruppen as gruppe (gruppe.kompetenz.id)}
+  {#if gruppe.bereich}
+    <div class="bereich">
+      <h2><span class="kennung">{gruppe.bereich.id.toUpperCase()}</span> {gruppe.bereich.titel}</h2>
+      <details>
+        <summary>Beschreibung und Kontext</summary>
+        <p><Text text={gruppe.bereich.beschreibung} {suche} /></p>
+        <h4>Kontext</h4>
+        {#each gruppe.bereich.kontext.split('\n\n') as absatz}
+          <p><Text text={absatz} {suche} /></p>
+        {/each}
+      </details>
+    </div>
+  {/if}
   <section id={anker ? `hk-${gruppe.kompetenz.id}` : undefined}>
     <header>
-      <ul class="phasen" aria-label="Arbeitsphasen">
-        {#each phasen(gruppe.kompetenz) as phase (phase.id)}
-          <li style:--phase={phase.farbe}>{phase.name}</li>
-        {/each}
-      </ul>
+      {#if phasen(gruppe.kompetenz).length > 0}
+        <ul class="phasen" aria-label="Arbeitsphasen">
+          {#each phasen(gruppe.kompetenz) as phase (phase.id)}
+            <li style:--phase={phase.farbe}>{phase.name}</li>
+          {/each}
+        </ul>
+      {/if}
       <h3><span class="kennung"
           >{gruppe.kompetenz.id[0]}<span class="ziffer">{gruppe.kompetenz.id.slice(1)}</span></span
         > <Text text={gruppe.kompetenz.titel} {suche} /></h3>
     </header>
-    <p class="beschreibung"><Text text={gruppe.kompetenz.beschreibung} {suche} /></p>
+    {#if gruppe.kompetenz.beschreibung}
+      <p class="beschreibung"><Text text={gruppe.kompetenz.beschreibung} {suche} /></p>
+    {/if}
+    {#if gruppe.kompetenz.ergaenzung?.length}
+      <p class="ergaenzung"><span class="leise">Ergänzung:</span> {gruppe.kompetenz.ergaenzung.join(', ')}</p>
+    {/if}
     <ul>
       {#each gruppe.ziele as ziel (ziel.id)}
         <Ziel {ziel} hinweis={hinweise[ziel.id]} {suche} />
@@ -81,9 +111,37 @@
     color: color-mix(in oklch, var(--phase) 80%, var(--text));
   }
 
-  .beschreibung {
+  .beschreibung,
+  .ergaenzung {
     max-width: 62.75rem;
     margin: 0 0 var(--abstand);
+  }
+
+  .leise {
+    color: var(--text-leise);
+  }
+
+  .bereich {
+    max-width: 62.75rem;
+    margin-top: var(--abstand-gross);
+  }
+
+  .bereich h2 {
+    margin: 0 0 var(--abstand-klein);
+    font-size: 1.5rem;
+  }
+
+  .bereich summary {
+    color: var(--text-leise);
+    cursor: pointer;
+  }
+
+  .bereich h4 {
+    margin: var(--abstand) 0 0;
+  }
+
+  .bereich p {
+    margin: var(--abstand-klein) 0 0;
   }
 
   .kennung {

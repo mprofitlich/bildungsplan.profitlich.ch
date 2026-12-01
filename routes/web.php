@@ -8,11 +8,18 @@ use App\Http\Controllers\PersonenController;
 use Illuminate\Support\Facades\Route;
 
 // Die Ansichten der Anwendung haben eigene Pfade; die Liste gehört zu src/lib/adresse.js.
-Route::get('/{ansicht?}', fn () => view('app'))
-    ->where('ansicht', 'uebersicht|glossar|meine-kurse|curriculum|hilfe|styleguide');
-// Kurse unter ihrer Nummer oder, nur im Browser, unter ihrer Id; der Slug dahinter ist Beiwerk.
-Route::get('/kurs/{kennung?}', fn () => view('app'))
-    ->where('kennung', '([0-9]+|[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})(-[a-z0-9-]+)?');
+$ansichten = function () {
+    Route::get('/{ansicht?}', fn () => view('app'))
+        ->where('ansicht', 'uebersicht|glossar|meine-kurse|curriculum|hilfe|styleguide');
+    // Kurse unter ihrer Nummer oder, nur im Browser, unter ihrer Id; der Slug dahinter ist Beiwerk.
+    Route::get('/kurs/{kennung?}', fn () => view('app'))
+        ->where('kennung', '([0-9]+|[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})(-[a-z0-9-]+)?');
+};
+
+// Der Bildungsplan der Vorgabe liegt unter `/`, jeder weitere unter seiner Id (ADR 0004).
+$ansichten();
+$weitere = collect(array_keys(config('bildungsplaene.plaene')))->reject(fn ($id) => $id === config('bildungsplaene.vorgabe'));
+Route::prefix('{bildungsplan}')->where(['bildungsplan' => $weitere->implode('|')])->group($ansichten);
 
 Route::get('/login/{token}', [LoginController::class, 'zeigen'])->name('login.zeigen');
 Route::post('/login/{token}', [LoginController::class, 'einloesen'])->middleware('throttle:20,10')->name('login.einloesen');

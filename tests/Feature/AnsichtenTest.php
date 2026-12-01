@@ -19,7 +19,15 @@ class AnsichtenTest extends TestCase
         ];
         foreach ($pfade as $pfad) {
             $this->get($pfad)->assertOk()->assertSee('id="app"', false);
+            $this->get("/ux-ui-designer{$pfad}")->assertOk()->assertSee('id="app"', false);
         }
+    }
+
+    #[Test]
+    public function die_vorgabe_hat_keinen_eigenen_pfad(): void
+    {
+        $this->get('/grafiker')->assertNotFound();
+        $this->get('/grafiker/glossar')->assertNotFound();
     }
 
     #[Test]

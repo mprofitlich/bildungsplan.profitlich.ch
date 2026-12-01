@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { ANSICHTEN, ansichtAus, folgen, kursZu, pfad, slug } from './adresse.js';
+import { ANSICHTEN, ansichtAus, folgen, kursZu, pfad, slug, startseite } from './adresse.js';
 
 const lokal = { id: '3f2a6b1c-0d4e-4f5a-8b9c-1d2e3f4a5b6c', titel: 'Typografie', beschrieb: '', ziele: [] };
 const gespeichert = { ...lokal, id: 'aaaaaaaa-0000-4000-8000-000000000001', nummer: 42 };
@@ -100,5 +100,24 @@ describe('kursZu', () => {
 
   it('findet nichts zu einer unbekannten Kennung', () => {
     expect(kursZu([lokal, gespeichert], '7')).toBeUndefined();
+  });
+});
+
+describe('Pfade eines weiteren Bildungsplans', () => {
+  it('stellen die Id des Bildungsplans voran', () => {
+    expect(pfad('kompetenzen', undefined, 'ux-ui-designer')).toBe('/ux-ui-designer');
+    expect(pfad('glossar', undefined, 'ux-ui-designer')).toBe('/ux-ui-designer/glossar');
+    expect(pfad('kurs', gespeichert, 'ux-ui-designer')).toBe('/ux-ui-designer/kurs/42-typografie');
+  });
+
+  it('ergeben dieselbe Ansicht wie ohne Bildungsplan', () => {
+    for (const ansicht of ANSICHTEN) expect(ansichtAus(pfad(ansicht, undefined, 'ux-ui-designer'))).toEqual({ ansicht });
+    expect(ansichtAus('/ux-ui-designer')).toEqual({ ansicht: 'kompetenzen' });
+    expect(ansichtAus('/ux-ui-designer/kurs/42-typografie')).toEqual({ ansicht: 'kurs', kennung: '42' });
+  });
+
+  it('führen von der Startseite zum Bildungsplan', () => {
+    expect(startseite('grafiker')).toBe('/');
+    expect(startseite('ux-ui-designer')).toBe('/ux-ui-designer');
   });
 });

@@ -1,9 +1,14 @@
+import { PLAENE, plan } from './bildungsplan.js';
 import { konto } from './konto.svelte.js';
 import { kriterienVon } from './kriterien.js';
 
-const SCHLUESSEL = 'bildungsplan.kurse';
+// Jeder Bildungsplan hat seine eigenen Kurse im Browser; die Vorgabe behält die Schlüssel von
+// vor ADR 0004, damit bestehende Kurse ohne Umzug bleiben.
+const VORGABE = PLAENE[0].id;
+const anfang = plan.id === VORGABE ? 'bildungsplan' : `bildungsplan.${plan.id}`;
+const SCHLUESSEL = `${anfang}.kurse`;
 // Mit Login liegen die Kurse auf dem Server; der Browser merkt sich nur, welcher aktiv ist.
-const SCHLUESSEL_AKTIV = 'bildungsplan.aktiv';
+const SCHLUESSEL_AKTIV = `${anfang}.aktiv`;
 
 /**
  * @typedef {object} Sperre
@@ -16,10 +21,12 @@ const SCHLUESSEL_AKTIV = 'bildungsplan.aktiv';
  * Die Felder ab `nummer` kommen vom Server und fehlen ohne Login.
  * @typedef {object} Kurs
  * @property {string} id
+ * @property {string} bildungsplan Id des Bildungsplans; steht fest, seit der Kurs angelegt ist.
  * @property {string} titel
  * @property {string} beschrieb
  * @property {Record<string, string>} kriterien Text je Beurteilungskriterium (`kriterien.js`).
  * @property {string[]} ziele Ids der gewählten Leistungsziele.
+ * @property {string[]} herausforderungen Ids der gewählten Herausforderungen; leer bei Bildungsplänen ohne Haltungen.
  * @property {number} [nummer] Kurze Kennung für die Adresse.
  * @property {number} [version] Stand auf dem Server; fehlt, solange der Kurs dort noch nicht angelegt ist.
  * @property {string} [besitzer]
@@ -31,18 +38,45 @@ const SCHLUESSEL_AKTIV = 'bildungsplan.aktiv';
 
 /** @returns {Kurs} */
 function leererKurs() {
-  return { id: crypto.randomUUID(), titel: 'Neuer Kurs', beschrieb: '', kriterien: kriterienVon(null), ziele: [] };
+  return {
+    id: crypto.randomUUID(),
+    bildungsplan: plan.id,
+    titel: 'Neuer Kurs',
+    beschrieb: '',
+    kriterien: kriterienVon(null),
+    ziele: [],
+    herausforderungen: [],
+  };
 }
 
-/** Ergänzt die Kriterien in einem Stand aus dem Browser oder einer Sicherung, die älter sein kann als sie. */
+/**
+ * Bildungsplan eines Stands aus dem Browser oder einer Sicherung. Stände von vor ADR 0004
+ * nennen keinen und gehören zur Vorgabe.
+ * @param {{ bildungsplan?: string }} stand
+ * @returns {string}
+ */
+export function planVon(stand) {
+  return stand.bildungsplan ?? VORGABE;
+}
+
+/** Ergänzt, was ein Stand aus dem Browser oder einer Sicherung nicht kennen kann, weil er älter ist. */
 function ergaenzt(stand) {
-  return { ...stand, kurse: stand.kurse.map((kurs) => ({ ...kurs, kriterien: kriterienVon(kurs.kriterien) })) };
+  return {
+    kurse: stand.kurse.map((kurs) => ({
+      ...kurs,
+      bildungsplan: planVon(stand),
+      kriterien: kriterienVon(kurs.kriterien),
+      herausforderungen: Array.isArray(kurs.herausforderungen) ? kurs.herausforderungen : [],
+    })),
+    aktiv: stand.aktiv,
+  };
 }
 
-/** Prüft, ob ein geladener Stand die erwartete Form hat. */
+/** Prüft, ob ein geladener Stand die erwartete Form hat und zum Bildungsplan dieser Seite gehört. */
 function istGueltig(stand) {
   return (
     Array.isArray(stand?.kurse) &&
+    planVon(stand) === plan.id &&
     stand.kurse.length > 0 &&
     stand.kurse.every(
       (kurs) =>
@@ -95,7 +129,7 @@ $effect.root(() => {
   $effect(() => {
     try {
       if (konto.ich) localStorage.setItem(SCHLUESSEL_AKTIV, zustand.aktiv);
-      else localStorage.setItem(SCHLUESSEL, JSON.stringify(zustand));
+      else localStorage.setItem(SCHLUESSEL, sicherung());
     } catch {
       // Ohne Speicher gelten die Kurse nur bis zum Neuladen.
     }
@@ -177,7 +211,7 @@ export function kursLoeschen() {
  * @returns {string}
  */
 export function sicherung() {
-  return JSON.stringify(zustand, null, 2);
+  return JSON.stringify({ bildungsplan: plan.id, ...zustand }, null, 2);
 }
 
 /**
@@ -191,7 +225,7 @@ export function sicherungsname(zeit = new Date()) {
   const zweistellig = (zahl) => String(zahl).padStart(2, '0');
   const datum = [zeit.getFullYear() % 100, zeit.getMonth() + 1, zeit.getDate()].map(zweistellig).join('');
   const uhrzeit = [zeit.getHours(), zeit.getMinutes()].map(zweistellig).join('');
-  return `bildungsplan-kurse-${datum}-${uhrzeit}-def-final-final2.json`;
+  return `${anfang.replace('.', '-')}-kurse-${datum}-${uhrzeit}-def-final-final2.json`;
 }
 
 /**
@@ -210,12 +244,27 @@ export function sicherungEinlesen(text) {
 /**
  * Liest eine Sicherungsdatei.
  * @param {string} text Inhalt der Datei.
- * @returns {{ kurse: Kurs[], aktiv: string } | null} `null`, wenn die Datei keine gültige Sicherung ist.
+ * @returns {{ kurse: Kurs[], aktiv: string } | null} `null`, wenn die Datei keine gültige Sicherung
+ *   dieses Bildungsplans ist.
  */
 export function sicherungLesen(text) {
   try {
     const stand = JSON.parse(text);
     return istGueltig(stand) ? ergaenzt(stand) : null;
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Name des Bildungsplans, zu dem eine Sicherung gehört, wenn es nicht der dieser Seite ist.
+ * @param {string} text Inhalt der Datei.
+ * @returns {string | null} `null`, wenn die Sicherung zu diesem Bildungsplan gehört oder unlesbar ist.
+ */
+export function fremderPlan(text) {
+  try {
+    const id = planVon(JSON.parse(text));
+    return id === plan.id ? null : (PLAENE.find((eintrag) => eintrag.id === id)?.name ?? id);
   } catch {
     return null;
   }

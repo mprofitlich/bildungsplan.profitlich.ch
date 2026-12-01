@@ -1,7 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import {
+  begriff,
+  erstelle,
   filtere,
   findeFachbegriffe,
+  planAus,
   gegenstueck,
   gruppiere,
   imZiel,
@@ -105,5 +108,49 @@ describe('findeFachbegriffe', () => {
 
   it('bleibt bei zu kurzer Eingabe leer', () => {
     expect(findeFachbegriffe('mo')).toEqual([]);
+  });
+});
+
+describe('planAus', () => {
+  it('liest den Bildungsplan aus dem ersten Abschnitt des Pfads', () => {
+    expect(planAus('/ux-ui-designer/kurs/12-wireframes').id).toBe('ux-ui-designer');
+  });
+
+  it('nimmt sonst die Vorgabe, auch für deren eigene Id', () => {
+    expect(planAus('/').id).toBe('grafiker');
+    expect(planAus('/glossar').id).toBe('grafiker');
+    expect(planAus('/grafiker').id).toBe('grafiker');
+  });
+});
+
+describe('erstelle für UX/UI-Designer FA', () => {
+  const ux = erstelle(planAus('/ux-ui-designer'));
+
+  it('liest die Leistungskriterien als Ziele und nennt sie so', () => {
+    expect(ux.ziele).toHaveLength(95);
+    expect(ux.ziel('a4.3')).toMatchObject({ kompetenz: 'a4', bereich: 'a', nummer: 'a4.3' });
+    expect(ux.begriff.mehrzahl).toBe('Leistungskriterien');
+  });
+
+  it('kennt weder Lernorte noch Taxonomiestufen, Arbeitsphasen oder Fassungen', () => {
+    expect([ux.lernorte, ux.taxonomiestufen, ux.arbeitsphasen, ux.fassungen]).toEqual([[], [], [], []]);
+    expect(ux.gegenstueck(ux.ziel('a1.1'))).toBeUndefined();
+  });
+
+  it('filtert und sucht ohne Beschreibung der Handlungskompetenz', () => {
+    expect(ux.filtere(ux.ziele, { bereiche: ['d'] })).toHaveLength(33);
+    expect(ux.filtere(ux.ziele, { suche: 'content audit' }).map((z) => z.id)).toEqual(['a4.5']);
+  });
+
+  it('führt die Herausforderungen mit ihrer Haltung', () => {
+    expect(ux.herausforderungen).toHaveLength(20);
+    expect(ux.herausforderung('empathie-1')).toMatchObject({ haltung: 'empathie', bereiche: ['a', 'c', 'd'] });
+  });
+});
+
+describe('erstelle für Grafiker', () => {
+  it('nennt die unterste Ebene Leistungsziele und hat keine Haltungen', () => {
+    expect(begriff.mehrzahl).toBe('Leistungsziele');
+    expect(erstelle(planAus('/')).herausforderungen).toEqual([]);
   });
 });

@@ -15,3 +15,16 @@ export function summeJeKompetenz(kurse) {
   }
   return summe;
 }
+
+/**
+ * Zählt, in wie vielen Kursen jede Herausforderung gewählt ist; nicht gewählte zählen null,
+ * damit Lücken im Curriculum sichtbar werden.
+ * @param {{ herausforderungen?: string[] }[]} kurse
+ * @param {{ id: string }[]} alle Alle Herausforderungen des Bildungsplans.
+ * @returns {Record<string, number>} Anzahl Kurse je Id der Herausforderung.
+ */
+export function kurseJeHerausforderung(kurse, alle) {
+  return Object.fromEntries(
+    alle.map(({ id }) => [id, kurse.filter((kurs) => kurs.herausforderungen?.includes(id)).length]),
+  );
+}

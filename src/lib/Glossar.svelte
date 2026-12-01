@@ -1,6 +1,6 @@
 <script>
   import { glossar } from './begriffe.js';
-  import { filtere, ziele } from './bildungsplan.js';
+  import { begriff, filtere, ziele } from './bildungsplan.js';
   import { fassung } from './fassung.svelte.js';
 
   /** `onsuche` öffnet «Kompetenzen» mit einem Fachbegriff in der Suche. */
@@ -16,7 +16,8 @@
       glossar
         .find((abschnitt) => abschnitt.id === 'fachbegriffe')
         .eintraege.map(({ begriff }) => {
-          const wort = SUCHWORT[begriff] ?? begriff;
+          // Die Abkürzung in Klammern steht so in keinem Ziel: «User Experience (UX)» sucht «User Experience».
+          const wort = SUCHWORT[begriff] ?? begriff.replace(/\s*\(.*\)$/, '');
           return [begriff, { wort, zahl: filtere(ziele, { suche: wort, fassung: fassung.id }).length }];
         }),
     ),
@@ -71,7 +72,7 @@
                   <!-- Ein abweichendes Suchwort ist unterstrichen, der Rest des Begriffs nicht. -->
                   <a
                     href="#suche"
-                    title="{zahl} Leistungsziele mit «{wort}» unter «Kompetenzen»"
+                    title="{zahl} {zahl === 1 ? begriff.einzahl : begriff.mehrzahl} mit «{wort}» unter «Kompetenzen»"
                     onclick={(event) => {
                       event.preventDefault();
                       onsuche(wort);
@@ -82,7 +83,10 @@
                   {eintrag.begriff}
                 {/if}
               </dt>
-              <dd>{eintrag.definition}</dd>
+              <dd>
+                {eintrag.definition}
+                {#if eintrag.quelle}<span class="quelle">{eintrag.quelle}</span>{/if}
+              </dd>
             </div>
           {/each}
         </dl>
@@ -228,6 +232,13 @@
   dd {
     max-width: 52rem;
     margin: 0;
+  }
+
+  .quelle {
+    display: block;
+    margin-top: var(--abstand-klein);
+    color: var(--text-leise);
+    font-size: var(--schrift-klein);
   }
 
   /* Ohne Platz für die Leiste stehen die Links als Zeile über dem Glossar. */

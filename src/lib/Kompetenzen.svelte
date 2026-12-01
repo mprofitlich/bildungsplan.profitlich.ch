@@ -1,6 +1,7 @@
 <script>
   import {
     arbeitsphasen,
+    begriff,
     bereiche,
     fassungen,
     filtere,
@@ -8,6 +9,8 @@
     gruppiere,
     imZiel,
     lernorte,
+    ostereier,
+    suchbeispiel,
     taxonomiestufen,
     ziele,
   } from './bildungsplan.js';
@@ -58,7 +61,8 @@
     suchfeld.focus();
   }
 
-  const ei = $derived({
+  // Ohne Ostereier im Bildungsplan bleibt jedes Ei unentdeckt.
+  const ei = $derived(ostereier ? {
     animation: enthaeltWortanfang(suche, 'animation'),
     banane: enthaeltWortanfang(suche, 'banane'),
     beschnitt: enthaeltWortanfang(suche, 'beschnitt'),
@@ -86,7 +90,7 @@
     skizzen: enthaeltWortanfang(suche, 'skizze'),
     styleguide: enthaeltWortanfang(suche, 'styleguide') || enthaeltWortanfang(suche, 'manual'),
     wegweiser: enthaeltWortanfang(suche, 'leitsystem') || enthaeltWortanfang(suche, 'signaletik'),
-  });
+  } : {});
 
   // Beendet bleibt das Mockup, bis das Wort aus der Suche verschwindet; die Treffer bleiben stehen.
   let mockupBeendet = $state(false);
@@ -138,12 +142,14 @@
   }
 </script>
 
-<fieldset class="chips gruppe">
-  <legend>Version</legend>
-  {#each fassungen as eintrag (eintrag.id)}
-    <label><input type="radio" bind:group={fassung.id} value={eintrag.id} /><span>{eintrag.name}</span></label>
-  {/each}
-</fieldset>
+{#if fassungen.length > 0}
+  <fieldset class="chips gruppe">
+    <legend>Version</legend>
+    {#each fassungen as eintrag (eintrag.id)}
+      <label><input type="radio" bind:group={fassung.id} value={eintrag.id} /><span>{eintrag.name}</span></label>
+    {/each}
+  </fieldset>
+{/if}
 
 <!-- Direkt in der Seite statt in einem Block, damit sie über die ganze Liste kleben kann. -->
 <div class="suche" class:fest bind:clientHeight={hoeheSuche}>
@@ -157,7 +163,7 @@
         bind:value={suche}
         onfocus={() => (fokus = true)}
         onblur={() => (fokus = false)}
-        placeholder="Stichwort oder Nummer, etwa Moodboard oder b1.1"
+        placeholder="Stichwort oder Nummer, etwa {suchbeispiel}"
       />
       {#if suche}
         <button type="button" class="leeren" aria-label="Suche löschen" onclick={sucheLeeren}>
@@ -169,14 +175,16 @@
     </div>
   </div>
   <fieldset class="chips gruppe">
-    <legend>Ziele zeigen</legend>
+    <legend>{begriff.kurz} zeigen</legend>
     <label><input type="radio" bind:group={zielauswahl} value="alle" /><span>alle der Kompetenz</span></label>
     <label><input type="radio" bind:group={zielauswahl} value="treffer" /><span>nur mit Treffer</span></label>
   </fieldset>
 </div>
 
 <div class="filter">
+  {#if lernorte.length > 0 || taxonomiestufen.length > 0}
   <div class="nebeneinander">
+    {#if lernorte.length > 0}
     <fieldset class="chips gruppe">
       <legend>Lernort</legend>
       <label><input type="radio" bind:group={lernort} value="" /><span>Beide</span></label>
@@ -184,7 +192,9 @@
         <label><input type="radio" bind:group={lernort} value={ort.id} /><span>{ort.name}</span></label>
       {/each}
     </fieldset>
+    {/if}
 
+    {#if taxonomiestufen.length > 0}
     <fieldset class="chips">
       <legend
         >Taxonomiestufe <span class="zusatz"
@@ -204,7 +214,9 @@
         </label>
       {/each}
     </fieldset>
+    {/if}
   </div>
+  {/if}
 
   <fieldset class="chips">
     <legend>Handlungskompetenzbereich</legend>
@@ -216,6 +228,7 @@
     {/each}
   </fieldset>
 
+  {#if arbeitsphasen.length > 0}
   <fieldset class="chips">
     <legend
       >Arbeitsphase <span class="zusatz"
@@ -242,10 +255,11 @@
       </label>
     {/each}
   </fieldset>
+  {/if}
 </div>
 
 <p class="stand" aria-live="polite">
-  {angezeigt} von {ziele.length} Leistungszielen
+  {angezeigt} von {ziele.length} {begriff.dativ}
   {#if eingeschraenkt}
     <button class="schlicht" onclick={zuruecksetzen}>Filter zurücksetzen</button>
   {/if}
@@ -256,7 +270,7 @@
 {/each}
 
 <div style:--oben="{fest ? hoeheSuche : 0}px">
-  <Zielgruppen {gruppen} anker {suche} />
+  <Zielgruppen {gruppen} anker bereichskopf {suche} />
 </div>
 
 {#if ei.animation}

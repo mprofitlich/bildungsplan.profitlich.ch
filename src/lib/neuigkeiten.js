@@ -12,6 +12,11 @@
  */
 export const neuigkeiten = [
   {
+    id: '2026-12-ux-ui-designer',
+    titel: 'UX/UI-Designer FA',
+    text: 'Neben dem Titel oben wählt ein Pfeil den Bildungsplan: neu auch UX/UI-Designer mit eidgenössischem Fachausweis, mit Leistungskriterien und Haltungen aus der Wegleitung. Kurse gehören zu einem Bildungsplan und erscheinen nur dort.',
+  },
+  {
     id: '2026-10-login',
     titel: 'Einloggen, Freigeben, Curriculum',
     text: 'Mit einer Schuladresse lässt sich einloggen (unter «Meine Kurse»). Die Kurse liegen dann auf dem Server, lassen sich an Kolleginnen und Kollegen freigeben und im neuen Reiter «Curriculum» zeigen.',

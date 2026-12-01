@@ -1,5 +1,5 @@
 <script>
-  import { gruppiere, ziel } from './bildungsplan.js';
+  import { begriff, gruppiere, taxonomiestufen, ziel } from './bildungsplan.js';
   import ImBildungsplan from './ImBildungsplan.svelte';
   import KProfil from './KProfil.svelte';
   import Zielgruppen from './Zielgruppen.svelte';
@@ -15,15 +15,17 @@
 </script>
 
 {#if gewaehlt.length === 0}
-  <h2>Leistungsziele (0)</h2>
-  <p class="leise">Noch keine Leistungsziele gewählt. Unter «Kompetenzen» lassen sie sich hinzufügen.</p>
+  <h2>{begriff.mehrzahl} (0)</h2>
+  <p class="leise">Noch keine {begriff.mehrzahl} gewählt. Unter «Kompetenzen» lassen sie sich hinzufügen.</p>
 {:else}
-  <h2>Taxonomiestufen</h2>
-  <KProfil ziele={gewaehlt} />
+  {#if taxonomiestufen.length > 0}
+    <h2>Taxonomiestufen</h2>
+    <KProfil ziele={gewaehlt} />
+  {/if}
 
   <ImBildungsplan {anzahl} />
 
-  <h2>Leistungsziele ({gewaehlt.length})</h2>
+  <h2>{begriff.mehrzahl} ({gewaehlt.length})</h2>
   <Zielgruppen {gruppen} />
 {/if}
 

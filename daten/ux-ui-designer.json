@@ -1,0 +1,424 @@
+{
+  "id": "ux-ui-designer",
+  "name": "UX/UI-Designer FA",
+  "suchbeispiel": "Wireframes oder c2.1",
+  "quelle": {
+    "titel": "Wegleitung zur Prüfungsordnung User Experience / User Interface Designer (UX/UI-Designer) mit eidgenössischem Fachausweis",
+    "stand": null,
+    "abgerufen": "2026-11-30",
+    "datei": "ux-ui-designer_wegleitung.pdf",
+    "weitere": [
+      {
+        "titel": "Prüfungsordnung über die Berufsprüfung für User Experience / User Interface Designer (UX/UI-Designer) mit eidgenössischem Fachausweis",
+        "stand": "2022-05-16",
+        "abgerufen": "2026-11-30",
+        "datei": "ux-ui-designer_pruefungsordnung.pdf"
+      },
+      {
+        "titel": "Merkblatt «Projektarbeit, Präsentation und Fachgespräch»",
+        "stand": null,
+        "abgerufen": "2026-11-30",
+        "datei": "ux-ui-designer_merkblatt_projektarbeit.pdf"
+      }
+    ]
+  },
+  "satzanfang": "UX/UI-Designer sind fähig,",
+  "beurteilungskriterien": [
+    { "id": "analyse", "name": "Analyse" },
+    { "id": "konzept", "name": "Konzept und Lösungsansatz" },
+    { "id": "ausarbeitung", "name": "Ausarbeitung" },
+    { "id": "praesentation", "name": "Präsentation und Fachgespräch" }
+  ],
+  "bereiche": [
+    {
+      "id": "a",
+      "titel": "Erarbeitung der konzeptionellen Grundlagen",
+      "beschreibung": "UX/UI-Designer erarbeiten für die auszuführenden Projekte die konzeptionellen Grundlagen. Sie klären als erstes den Projektauftrag. Dazu gehört die selbständige Analyse der Ziele und der Rahmenbedingungen des Projekts. Die Ergebnisse dieser Analyse besprechen sie mit der Auftraggeberin oder dem Auftraggeber und/oder mit dem Projektteam, damit die verantwortlichen Personen Offerten, Budgets und Projektabläufe erstellen können. Eine weitere wichtige Grundlage ist das Erfassen des Nutzerverhaltens, um die Produkte so zu gestalten, dass diese den Bedürfnissen der Zielgruppe genau entsprechen. Dazu wenden UX/UI-Designer verschiedenste Methoden an, von der Datenanalyse über Interviews bis zur Durchführung von Workshops. Die Ergebnisse der Recherchen arbeiten sie so auf, dass die Schlussfolgerungen nachvollziehbar sind. Um wettbewerbsfähige Produkte zu erarbeiten, analysieren UX/UI-Designer den Markt und die Mitbewerber. Die gesammelten Informationen und Daten lassen sie in die Produkterstellung und Markteinführung einfliessen. Bestehende Produkte analysieren sie auf ihre Schwachstellen bzw. auf ihr Potential und schlagen Verbesserungsvorschläge für die zukünftige Nutzbarkeit vor.",
+      "kontext": "Die sorgfältige Analyse des Auftrags ist wesentlich für die effiziente und bedarfsgerechte Realisierung des Projekts. Zentral dabei ist das korrekte Erfassen der Nutzerbedürfnisse. Die Zielgruppe soll das Produkt intuitiv und einfach benutzen können; das heisst, das Produkt soll möglichst barrierefrei konzipiert sein. Deshalb beziehen UX/UI-Designer mögliche Einschränkungen von Nutzerinnen und Nutzern von Anfang an mit ein. Sie berücksichtigen dabei die Richtlinien und Vorgaben des Bundes sowie die Empfehlungen der Stiftung «Zugang für alle» (access-for-all.ch).\n\nUm das Nutzerverhalten zu verstehen und die konkreten Nutzerbedürfnisse an das Produkt ableiten zu können, führen UX/UI-Designer qualitative wie quantitative Recherchen durch. Sie wenden geeignete Befragungsmethoden selbständig an, analysieren die Daten und stellen die Ergebnisse statistisch dar. Ihre Recherche- und Analysefähigkeiten setzen sie auch beim Erstellen von Marktanalysen ein. Diese bilden eine wichtige Grundlage für die erfolgreiche Positionierung des Produkts am Markt.\n\nBeim Erstellen der konzeptionellen Grundlagen ziehen UX/UI-Designer weitere Fachpersonen aus der Forschung, der Kommunikation und der Entwicklung mit ein.",
+      "seite": 8,
+      "handlungskompetenzen": [
+        {
+          "id": "a1",
+          "titel": "Projektauftrag verifizieren und Rahmenbedingungen präzisieren",
+          "ergaenzung": [],
+          "seite": 10,
+          "leistungskriterien": [
+            { "id": "a1.1", "nummer": "a1.1", "text": "die Herausforderungen, die Zielvorgaben, den Projektumfang und weitere Rahmenbedingungen des Projektauftrags selbständig zu verifizieren", "seite": 10 },
+            { "id": "a1.2", "nummer": "a1.2", "text": "allfällige Unklarheiten oder Widersprüche in Zusammenarbeit mit den Auftraggebenden zu identifizieren", "seite": 10 },
+            { "id": "a1.3", "nummer": "a1.3", "text": "strukturierte Rückfragen an die Auftraggebenden oder für die Besprechung im Projektteam zu formulieren", "seite": 10 },
+            { "id": "a1.4", "nummer": "a1.4", "text": "Gespräche mit den Auftraggebenden selbständig zu führen und Erkenntnisse und Antworten aufzunehmen", "seite": 10 },
+            { "id": "a1.5", "nummer": "a1.5", "text": "erste Ideen zur Umsetzung zu visualisieren", "seite": 10 },
+            { "id": "a1.6", "nummer": "a1.6", "text": "die Erkenntnisse, Ideen und Fragen innerhalb des fachlichen Projektteams zu diskutieren und zu klären, um daraus einen Anforderungskatalog zu erstellen", "seite": 10 },
+            { "id": "a1.7", "nummer": "a1.7", "text": "Vorabklärungen hinsichtlich der technischen Aspekte und Machbarkeit zu treffen", "seite": 10 },
+            { "id": "a1.8", "nummer": "a1.8", "text": "den Arbeitsaufwand als Grundlage für die Erstellung von Budgets und der Projektplanung einzuschätzen", "seite": 10 },
+            { "id": "a1.9", "nummer": "a1.9", "text": "im Auftrag der Projektleitung weitere Elemente für die Offerterstellung beizusteuern", "seite": 10 }
+          ]
+        },
+        {
+          "id": "a2",
+          "titel": "Nutzergruppen und Nutzerverhalten mit qualitativen und quantitativen Recherchemethoden analysieren und interpretieren",
+          "ergaenzung": ["Statistik", "Verhaltensforschung", "Interview- und Befragungstechniken", "HCD-Methoden"],
+          "seite": 10,
+          "leistungskriterien": [
+            { "id": "a2.1", "nummer": "a2.1", "text": "geeignete Methoden des Human-centered Design und des Design Thinking einzusetzen", "seite": 10 },
+            { "id": "a2.2", "nummer": "a2.2", "text": "Nutzerstatistiken zusammenzutragen und zu analysieren", "seite": 10 },
+            { "id": "a2.3", "nummer": "a2.3", "text": "Nutzergruppen zu analysieren und zu strukturieren", "seite": 10 },
+            { "id": "a2.4", "nummer": "a2.4", "text": "geeignete Fragestellungen abzuleiten und Umfragen zu generieren", "seite": 10 },
+            { "id": "a2.5", "nummer": "a2.5", "text": "Nutzerinterviews oder Nutzerbeobachtungen durchzuführen", "seite": 10 },
+            { "id": "a2.6", "nummer": "a2.6", "text": "Workshops mit Nutzern durchzuführen", "seite": 10 },
+            { "id": "a2.7", "nummer": "a2.7", "text": "Recherchematerial aufzubereiten, die Ergebnisse zu vergleichen und zu interpretieren", "seite": 11 },
+            { "id": "a2.8", "nummer": "a2.8", "text": "die Probleme, Bedürfnisse und Motivationen der Nutzerinnen und Nutzer zu definieren", "seite": 11 },
+            { "id": "a2.9", "nummer": "a2.9", "text": "die Ergebnisse zu Nutzertypen, Nutzerverhalten und Nutzerbedürfnissen methodisch zu dokumentieren und darzustellen (z.B. in Personas)", "seite": 11 }
+          ]
+        },
+        {
+          "id": "a3",
+          "titel": "Konkurrenzanalyse erstellen",
+          "ergaenzung": ["Vergleichstabelle", "Scoring-Modell"],
+          "seite": 11,
+          "leistungskriterien": [
+            { "id": "a3.1", "nummer": "a3.1", "text": "mit einem systematischen Vorgehen (z.B. Vergleichstabelle erstellen, Mustereinkäufe tätigen) Daten und Informationen über Mitbewerber zu sammeln", "seite": 11 },
+            { "id": "a3.2", "nummer": "a3.2", "text": "ein Scoring-Modell zu entwickeln, um die gesammelten Daten hinsichtlich Relevanz bewerten und auswerten zu können", "seite": 11 },
+            { "id": "a3.3", "nummer": "a3.3", "text": "Ergebnisse periodisch zu überprüfen und Vorgehen gegebenenfalls anzupassen", "seite": 11 },
+            { "id": "a3.4", "nummer": "a3.4", "text": "Erkenntnisse für die erfolgreiche Positionierung (Alleinstellungsmerkmal/USP) des digitalen Produkts zu definieren und in den Konzeptionsprozess einzubringen", "seite": 11 }
+          ]
+        },
+        {
+          "id": "a4",
+          "titel": "Ein bestehendes Produkt methodisch auf Schwachstellen und Potential prüfen und analysieren",
+          "ergaenzung": ["Psychologie", "Heuristikmethoden"],
+          "seite": 11,
+          "leistungskriterien": [
+            { "id": "a4.1", "nummer": "a4.1", "text": "mit mentalen Modellen die Annahmen und Vorstellungen von Nutzergruppen zu erfassen", "seite": 11 },
+            { "id": "a4.2", "nummer": "a4.2", "text": "anhand von geeigneten Heuristikmethoden Benutzerschwierigkeiten aufzudecken", "seite": 11 },
+            { "id": "a4.3", "nummer": "a4.3", "text": "die Mängel hinsichtlich der Nutzbarkeit zu dokumentieren", "seite": 11 },
+            { "id": "a4.4", "nummer": "a4.4", "text": "Vorschläge für die bessere Nutzbarkeit des Produkts (Benutzerführung) aufzuzeigen und zu begründen", "seite": 11 },
+            { "id": "a4.5", "nummer": "a4.5", "text": "alle bestehenden Informationen und Inhalte in einem Inventar (Content Audit) zusammenzufassen", "seite": 11 }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b",
+      "titel": "Bestimmung des funktionalen Produktumfangs",
+      "beschreibung": "UX/UI-Designer legen im Rahmen des Projektauftrags anhand von Recherchen und Informationssammlungen den Umfang und den Inhalt des zu erstellenden Produkts fest. Sie interpretieren die Daten und Informationen, die sie im Zusammenhang mit der Erarbeitung der konzeptionellen Grundlagen aufgearbeitet haben und definieren User Stories, Use Cases und Touchpoints. Sie erstellen Funktionspakete und halten den funktionalen Umfang an das Produkt für die Entwickler fest (Scope). Weiter evaluieren sie die Rechercheergebnisse mit allen Beteiligten (wie z.B. Auftraggeber, IT-Spezialisten, Softwareentwickler, Statistiker/Daten-Analytiker, Marktforscher). Ziel ist es, die Bedürfnisse der Nutzer mit einem digitalen Produkt abzudecken.",
+      "kontext": "Um den Inhalt und den Umfang des zu realisierenden Projekts festzulegen, erstellen UX/UI-Designer sogenannte User Stories. Diese «Nutzergeschichten» sind ein wichtiges Werkzeug, um agile Projekte inhaltlich zu steuern; damit werden die Anforderungen der Kundinnen und Kunden an das Produkt beschrieben. Die User Stories beinhalten neben den Erwartungen an das zukünftige Produkt auch die Anforderungen an die technischen Lösungen. In User Journeys halten UX/UI-Designer den optimalen Weg fest, der die Nutzerinnen und Nutzer zum gewünschten Ziel führt. Um diese «Reise» ideal zu gestalten, setzen UX/UI-Designer ihre psychologischen Fähigkeiten ein. Sie fühlen sich in die Nutzer ein und antizipieren Nutzungssituationen. UX/UI-Designer beschäftigen sich intensiv mit diesen Prozessen; sie verstehen mentale Modelle und sind in der Lage, den Nutzerinnen und Nutzern neue Strategien anzubieten.\n\nUX/UI-Designer dokumentieren diese Erwartungen und Anforderungen als Grundlage für alle am Projekt Beteiligten in geeigneter Form. Neben Beschreibungen in Textform stellen sie die Wege mit allen Schritten und Erfahrungen mit visuellen Methoden dar. Die in den Designprozess involvierten Fachpersonen erhalten so die nötigen Informationen, welche funktionalen Anforderungen an das Projekt gestellt werden.",
+      "seite": 12,
+      "handlungskompetenzen": [
+        {
+          "id": "b1",
+          "titel": "Anforderungen an das zu erstellende Produkt interpretieren und User Stories ableiten (Briefing)",
+          "ergaenzung": [],
+          "seite": 13,
+          "leistungskriterien": [
+            { "id": "b1.1", "nummer": "b1.1", "text": "sämtliche Informationen aus der Erarbeitung der konzeptionellen Grundlagen zusammenzustellen und zu interpretieren", "seite": 13 },
+            { "id": "b1.2", "nummer": "b1.2", "text": "die Informationen aus allen Recherchen und Analysen schematisch darzustellen", "seite": 13 },
+            { "id": "b1.3", "nummer": "b1.3", "text": "User Stories aus den Anforderungen an das zu erstellende Produkt zu beschreiben", "seite": 13 }
+          ]
+        },
+        {
+          "id": "b2",
+          "titel": "Ganzheitliches Benutzererlebnis anhand einer User Journey definieren",
+          "ergaenzung": [],
+          "seite": 13,
+          "leistungskriterien": [
+            { "id": "b2.1", "nummer": "b2.1", "text": "verschiedene Anwendungsfälle aus den Rechercheergebnissen zu entwerfen", "seite": 13 },
+            { "id": "b2.2", "nummer": "b2.2", "text": "die Schritte der Nutzer in Form von Anwendungsszenarien zu visualisieren (User Journeys)", "seite": 13 }
+          ]
+        },
+        {
+          "id": "b3",
+          "titel": "Touchpoints zwischen digitalen Produkten und Anwender/innen identifizieren",
+          "ergaenzung": [],
+          "seite": 13,
+          "leistungskriterien": [
+            { "id": "b3.1", "nummer": "b3.1", "text": "das Verhalten der potentiellen Nutzer zu identifizieren und schematisch darzustellen", "seite": 13 },
+            { "id": "b3.2", "nummer": "b3.2", "text": "Touchpoints anhand der Anwendungsszenarien herzuleiten", "seite": 13 },
+            { "id": "b3.3", "nummer": "b3.3", "text": "Anforderungen der Schnittstellen zum digitalen Produkt in Zusammenarbeit mit der Softwareentwicklung zu definieren und festzuhalten", "seite": 13 }
+          ]
+        },
+        {
+          "id": "b4",
+          "titel": "Use Cases gemäss Briefing und konzeptionellen Grundlagen beschreiben",
+          "ergaenzung": [],
+          "seite": 13,
+          "leistungskriterien": [
+            { "id": "b4.1", "nummer": "b4.1", "text": "Überschneidungen der definierten Anwendungsszenarien zu bereinigen und Synergien aufzuzeigen", "seite": 13 },
+            { "id": "b4.2", "nummer": "b4.2", "text": "Use Cases als Beschreibung oder als Flussdiagramm festzuhalten", "seite": 13 },
+            { "id": "b4.3", "nummer": "b4.3", "text": "die Ergebnisse aus den Recherchen mit allen Beteiligten (Auftraggeber, IT-Spezialisten, Softwareentwickler, Statistiker/Daten-Analytiker, Marktforscher) zu evaluieren", "seite": 13 }
+          ]
+        },
+        {
+          "id": "b5",
+          "titel": "Scope (funktionaler Umfang für das digitale Produkt / Service) definieren",
+          "ergaenzung": [],
+          "seite": 13,
+          "leistungskriterien": [
+            { "id": "b5.1", "nummer": "b5.1", "text": "Use Cases zu priorisieren", "seite": 13 },
+            { "id": "b5.2", "nummer": "b5.2", "text": "funktionale Anforderungen an MVP (Minimum Viable Product) zu beschreiben und zu definieren", "seite": 13 },
+            { "id": "b5.3", "nummer": "b5.3", "text": "Scope (Funktionsumfang) anhand der vorgegebenen Projektzeit und des Budgets auszuwählen", "seite": 13 },
+            { "id": "b5.4", "nummer": "b5.4", "text": "Funktionspakete für die nächsten Prozessschritte festzulegen", "seite": 13 },
+            { "id": "b5.5", "nummer": "b5.5", "text": "Screengrössen für das Anwendungsszenario zu definieren", "seite": 13 }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c",
+      "titel": "Strukturierung von Funktion und Inhalt",
+      "beschreibung": "UX/UI-Designer bringen die zu vermittelnden Inhalte in eine sinnvolle und zielführende Struktur, d.h. sie definieren die Informationsarchitektur. Ziel ist eine möglichst zielgruppengerechte und nutzerfreundliche Unterteilung und Darstellung der Inhalte, die in einem digitalen Produkt vermittelt werden. Der Benutzer soll die von ihm gesuchte Information möglichst schnell finden. Weiter erstellen UX/UI-Designer Wireframes (grobe Darstellungen der grafischen Schnittstellen); diese machen die Interaktion zwischen Anwenderinnen und Anwendern und digitalem Produkt sichtbar. Anhand der Wireframes wird erkennbar, ob die Interaktionen wie vorgesehen stattfinden, ob die Informationen fliessen und ob Nutzerinnen und Nutzer die anvisierten Ziele erreichen können. Die fertigen Wireframes dienen als Grundlage für die Erstellung der grafischen Oberfläche und zur Softwareentwicklung. UX/UI-Designer erstellen interaktive Prototypen in verschiedenen Ausarbeitungsstufen und benützen diese für Kundenpräsentationen und User Tests. Mit strukturierten User Tests erhalten UX/UI-Designer eine Rückmeldung, ob ein Produkt oder Prozess von der Benutzerin resp. vom Benutzer verstanden wird. Die Ergebnisse aus den Tests bringen die UX/UI-Designer iterativ in den Design-Prozess ein.",
+      "kontext": "Bei der Strukturierung von Funktion und Inhalt des Produkts arbeiten UX/UI-Designer «vom Groben ins Feine». Sie gehen dabei iterativ und agil vor; das heisst sie sind in der Lage, bei Bedarf auf gewisse Projektschritte zurückzukommen, diese anzupassen und das Projekt auf der neuen Ausgangslage weiter zu entwickeln. Dies verlangt selbständiges und ausdauerndes Arbeiten. UX/UI-Designer finden kreative Lösungen, testen diese aus und passen sie bei Bedarf an. Weiter sind hohe planerische und organisatorische Fähigkeiten verlangt, um den Überblick über das Projekt zu behalten.\n\nUX/UI-Designer arbeiten in dieser Phase mit verschiedenen IT-Verantwortlichen wie Softwareentwicklerinnen und -entwicklern, Programmiererinnen und Programmierern, Applikationsentwicklerinnen und -entwicklern zusammen. Dies verlangt sehr gute Team- und Kommunikationsfähigkeiten.\n\nBeim Testen halten UX/UI-Designer Vertraulichkeitsvereinbarungen und Geheimhaltungsverträge ein.",
+      "seite": 14,
+      "handlungskompetenzen": [
+        {
+          "id": "c1",
+          "titel": "Informationsarchitektur aus funktionalem Produktumfang ableiten",
+          "ergaenzung": [],
+          "seite": 15,
+          "leistungskriterien": [
+            { "id": "c1.1", "nummer": "c1.1", "text": "die zu vermittelnden Inhalte zu ordnen und in eine Struktur zu bringen", "seite": 15 },
+            { "id": "c1.2", "nummer": "c1.2", "text": "zu definieren, wie sich die Nutzerinnen und Nutzer innerhalb dieser Struktur bewegen können", "seite": 15 },
+            { "id": "c1.3", "nummer": "c1.3", "text": "die erstellte Informationsarchitektur in adäquater Form zu visualisieren", "seite": 15 }
+          ]
+        },
+        {
+          "id": "c2",
+          "titel": "Use Cases mittels Wireframes visualisieren",
+          "ergaenzung": [],
+          "seite": 15,
+          "leistungskriterien": [
+            { "id": "c2.1", "nummer": "c2.1", "text": "anhand der funktionalen und inhaltlichen Anforderungen Wireframes zu erstellen", "seite": 15 },
+            { "id": "c2.2", "nummer": "c2.2", "text": "während der Erstellung der Wireframes den nötigen Text zu formulieren oder ihn weiterzuentwickeln", "seite": 15 },
+            { "id": "c2.3", "nummer": "c2.3", "text": "die Nutzerinteraktionen in die Wireframes einzuplanen", "seite": 15 },
+            { "id": "c2.4", "nummer": "c2.4", "text": "die Wireframes iterativ zu testen und zu verbessern", "seite": 15 }
+          ]
+        },
+        {
+          "id": "c3",
+          "titel": "Prototypen für das Usertesting erstellen",
+          "ergaenzung": [],
+          "seite": 15,
+          "leistungskriterien": [
+            { "id": "c3.1", "nummer": "c3.1", "text": "interaktive Prototypen zu erstellen, mit denen eine ganze Anwendung wie auch einzelne Abläufe getestet werden können", "seite": 15 },
+            { "id": "c3.2", "nummer": "c3.2", "text": "Low Fidelity-Prototypen mittels Scribbles zu erstellen", "seite": 15 },
+            { "id": "c3.3", "nummer": "c3.3", "text": "High Fidelity-Prototypen mittels Wireframes oder Screendesign (Mockups) auszuarbeiten", "seite": 15 },
+            { "id": "c3.4", "nummer": "c3.4", "text": "die Interfaces und Nutzerinteraktionen zu gestalten", "seite": 15 },
+            { "id": "c3.5", "nummer": "c3.5", "text": "technische Spezifikationen für fortgeschrittene Prototypen zu schreiben", "seite": 15 },
+            { "id": "c3.6", "nummer": "c3.6", "text": "je nach Projekt das geeignete Prototyping-Tool zu definieren", "seite": 15 },
+            { "id": "c3.7", "nummer": "c3.7", "text": "eine Testplattform für Stakeholders und für Tester einzurichten", "seite": 15 }
+          ]
+        },
+        {
+          "id": "c4",
+          "titel": "Strukturierte User Tests durchführen und Erkenntnisse einbringen",
+          "ergaenzung": [],
+          "seite": 15,
+          "leistungskriterien": [
+            { "id": "c4.1", "nummer": "c4.1", "text": "für strukturierte User Tests die Testpersonen zu definieren, zu rekrutieren und einzuladen", "seite": 15 },
+            { "id": "c4.2", "nummer": "c4.2", "text": "die Researchfragen zu definieren und die Testszenarien zu schreiben", "seite": 15 },
+            { "id": "c4.3", "nummer": "c4.3", "text": "die Infrastruktur zu planen und zu organisieren", "seite": 15 },
+            { "id": "c4.4", "nummer": "c4.4", "text": "Wireframes, Klickdummies und Prototypen zu testen", "seite": 15 },
+            { "id": "c4.5", "nummer": "c4.5", "text": "die Tests mit verschiedenen Methoden wie Notizen, Audio, Video, Screenrecording, Eyetracking, Heatmap etc. zu dokumentieren", "seite": 16 }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d",
+      "titel": "Gestaltung der Interaktion und der grafischen Oberfläche",
+      "beschreibung": "UX/UI-Designer gestalten die digitale Interaktion; das heisst, sie setzen die Konzept- oder Projektinhalte gestalterisch um. Dabei orientieren sie sich an den zuvor recherchierten Nutzerbedürfnissen und berücksichtigen die Erkenntnisse über das Nutzerverhalten. In Zusammenarbeit mit Entwicklerinnen und Entwicklern prüfen sie die technische Machbarkeit der geplanten Realisation. Sie kontrollieren die Inhalte auf deren Sinnhaftigkeit und passen sie bei Bedarf an. Für die Umsetzung erarbeiten UX/UI-Designer Benutzeroberflächen vom Look-and-Feel bis zur detaillierten Ausarbeitung der Screens. Sie gehen dabei systematisch vor und erarbeiten sinnvolle und wiederverwendbare Gestaltungs- und Interaktionselemente. Um den künftigen Nutzerinnen und Nutzern die Bedienung zu erleichtern (Benutzererlebnis), setzen sie Mikro-Interaktionen und Animationen ein. Sie sind in der Lage, den Inhalt optimal für verschiedene Screengrössen zu gestalten. Neben den visuellen Details erarbeiten sie auch die funktionalen Vorgaben wie Buttons, Eingabefelder etc. Alle erarbeiteten Designelemente stellen sie in einem Styleguide zusammen, welchen sie den Entwicklerinnen und Entwicklern übergeben. Diese Übergabe kann auch schrittweise erfolgen; UX/UI-Designer planen die Übergabe so, dass die Programmierung und die weitere Designentwicklung bestmöglich aufeinander abgestimmt sind. Während dieses Prozesses prüfen UX/UI-Designer die umgesetzten Elemente und optimieren diese bei Bedarf. Sie dokumentieren den gesamten Designprozess und machen die Ergebnisse allen Projektbeteiligten zugänglich.",
+      "kontext": "UX/UI-Designer vereinfachen die Bedienung komplexer digitaler Systeme; dabei setzen sie den Fokus auf die grafische Oberfläche. Während der Designphase sind sie in der Lage, frühzeitig zu erkennen, ob der Inhalt sinnvoll und vollständig ist. Mit dieser Prüfung verhindern sie Mehraufwände und Zeitverlust in späteren Phasen des Projektes wie z.B. in der Entwicklung. UX/UI-Designer stellen die Kommunikation mit den Beteiligten (Kundinnen und Kunden wie Entwicklerinnen und Entwickler) sicher; so kann der Prozess bei Bedarf rechtzeitig verbessert werden. Sie berücksichtigen technische Grenzen und stellen so die Umsetzbarkeit sicher. Damit tragen sie zur Steigerung der Zeit- und Kosteneffizienz im Projekt bei. Die Ausarbeitung aller relevanten Screens sowie die systematische Aufstellung der Gestaltungs- und Interaktionselemente als Styleguide zuhanden der Entwicklerinnen und Entwickler beschleunigt den Umsetzungsprozess massiv.",
+      "seite": 17,
+      "handlungskompetenzen": [
+        {
+          "id": "d1",
+          "titel": "Inhalte prüfen, benutzerzentriert strukturieren und aufbereiten",
+          "ergaenzung": [],
+          "seite": 18,
+          "leistungskriterien": [
+            { "id": "d1.1", "nummer": "d1.1", "text": "die gelieferten Inhalte (Texte, Bilder, Video, Audio etc.) auf Qualität, Vollständigkeit und Sinnhaftigkeit zu prüfen", "seite": 18 },
+            { "id": "d1.2", "nummer": "d1.2", "text": "die Inhalte benutzerzentriert auf das Design anzuwenden", "seite": 18 },
+            { "id": "d1.3", "nummer": "d1.3", "text": "bei unpassenden oder fehlenden Inhalten Alternativen anzubieten", "seite": 18 }
+          ]
+        },
+        {
+          "id": "d2",
+          "titel": "Look-and-feel der Benutzeroberfläche erarbeiten",
+          "ergaenzung": [],
+          "seite": 18,
+          "leistungskriterien": [
+            { "id": "d2.1", "nummer": "d2.1", "text": "Grobentwürfe für eine visuelle Sprache zu entwickeln", "seite": 18 },
+            { "id": "d2.2", "nummer": "d2.2", "text": "zielgruppengerechte Designs zu erstellen", "seite": 18 },
+            { "id": "d2.3", "nummer": "d2.3", "text": "wiederverwendbare Grundbausteine (wie Eingabefelder, Buttons etc.) und Gestaltungselemente basierend auf geliefertem Inhalt zu erarbeiten", "seite": 18 },
+            { "id": "d2.4", "nummer": "d2.4", "text": "zentrale Screens gemäss Wireframes/Prototyp zu definieren und auszuarbeiten", "seite": 18 }
+          ]
+        },
+        {
+          "id": "d3",
+          "titel": "Funktionale und visuelle Gestaltung ausarbeiten",
+          "ergaenzung": [],
+          "seite": 18,
+          "leistungskriterien": [
+            { "id": "d3.1", "nummer": "d3.1", "text": "Look-and-feel auf verschiedene Screentypen und Inhalte (Informationsstruktur) mit Hilfe von Wireframes, Prototypen anzuwenden", "seite": 18 },
+            { "id": "d3.2", "nummer": "d3.2", "text": "intuitiv bedienbare Interaktionselemente zu definieren und zu erstellen", "seite": 18 },
+            { "id": "d3.3", "nummer": "d3.3", "text": "wiederverwendbare, modulübergreifende Interaktionskonzepte festzulegen und zu beschreiben", "seite": 18 },
+            { "id": "d3.4", "nummer": "d3.4", "text": "ausgearbeitete Screens für die Präsentation oder weiteres Prototyping vorzubereiten", "seite": 18 }
+          ]
+        },
+        {
+          "id": "d4",
+          "titel": "Responsive Layouts für Screengrössen erstellen",
+          "ergaenzung": [],
+          "seite": 18,
+          "leistungskriterien": [
+            { "id": "d4.1", "nummer": "d4.1", "text": "das Verhalten des Designs über verschiedene Screengrössen darzustellen", "seite": 18 },
+            { "id": "d4.2", "nummer": "d4.2", "text": "gestalterische Lösungsansätze zu erarbeiten, damit der Inhalt auf den vorher bestimmten Screengrössen optimal dargestellt wird", "seite": 18 }
+          ]
+        },
+        {
+          "id": "d5",
+          "titel": "Benutzererlebnis mit Mikro-Interaktionen und Animationen unterstützen",
+          "ergaenzung": [],
+          "seite": 18,
+          "leistungskriterien": [
+            { "id": "d5.1", "nummer": "d5.1", "text": "neue Trends und Möglichkeiten für Animationen zu erkunden", "seite": 18 },
+            { "id": "d5.2", "nummer": "d5.2", "text": "für einzelne Prozesse und Elemente Interaktionszustände (Stati) zu definieren", "seite": 18 },
+            { "id": "d5.3", "nummer": "d5.3", "text": "Animationen zur Unterstützung wechselnder Stati und Navigation durch die Screens zu definieren", "seite": 19 },
+            { "id": "d5.4", "nummer": "d5.4", "text": "den Nutzen und die Wirkung der Mikro-Interaktionen und Animationen zu überprüfen", "seite": 19 },
+            { "id": "d5.5", "nummer": "d5.5", "text": "die technische Machbarkeit mit der Entwicklerin oder dem Entwickler zu prüfen", "seite": 19 },
+            { "id": "d5.6", "nummer": "d5.6", "text": "die geeignete Darstellung für die Kundenpräsentation und die Übergabe an die Softwareentwicklung auszuwählen", "seite": 19 }
+          ]
+        },
+        {
+          "id": "d6",
+          "titel": "Styleguide erarbeiten und Gestaltungssysteme für Entwicklung spezifizieren",
+          "ergaenzung": [],
+          "seite": 19,
+          "leistungskriterien": [
+            { "id": "d6.1", "nummer": "d6.1", "text": "alle Elemente der Gestaltung wie Einsatz von Schrift und Typografie, Farbpalette, Bildern, Icons erklärend aufzubereiten", "seite": 19 },
+            { "id": "d6.2", "nummer": "d6.2", "text": "einzelne Bestandteile des Designs (Module und kleinste Komponenten), ihre Statusformen und deren Verhalten (inklusive Animation) zu beschreiben und festzuhalten", "seite": 19 },
+            { "id": "d6.3", "nummer": "d6.3", "text": "die Systematik der Interaktions- und Gestaltungselemente (Regeln, Muster, Ordnung) aufzuzeigen", "seite": 19 },
+            { "id": "d6.4", "nummer": "d6.4", "text": "wiederkehrende Parameter für das Layout (z.B. Gridsystem, Breakpoints) zu definieren", "seite": 19 },
+            { "id": "d6.5", "nummer": "d6.5", "text": "Elemente wie Bilder, Logos, Schriften, Icons im richtigen Format und in der richtigen Qualität für die gewünschte Anwendung aufzubereiten", "seite": 19 },
+            { "id": "d6.6", "nummer": "d6.6", "text": "ein digitales Handbuch (pdf oder online) für die Frontend-Entwickler zu erstellen", "seite": 19 }
+          ]
+        },
+        {
+          "id": "d7",
+          "titel": "Umsetzung der Entwicklung begleiten und prüfen und Akzeptanztests durchführen",
+          "ergaenzung": [],
+          "seite": 19,
+          "leistungskriterien": [
+            { "id": "d7.1", "nummer": "d7.1", "text": "Verständnis für die Gestaltung, Interaktion und Animation bei Entwicklerinnen und Entwicklern sicherzustellen", "seite": 19 },
+            { "id": "d7.2", "nummer": "d7.2", "text": "die schrittweise Übergabe an die Softwareentwicklung zu planen und sicherzustellen", "seite": 19 },
+            { "id": "d7.3", "nummer": "d7.3", "text": "alle angewendeten Interaktionen und Animationen zu testen", "seite": 19 },
+            { "id": "d7.4", "nummer": "d7.4", "text": "die Umsetzung gemäss Styleguide zu überprüfen", "seite": 19 },
+            { "id": "d7.5", "nummer": "d7.5", "text": "die Browserkompatibilität auf Kohärenz zu prüfen", "seite": 19 },
+            { "id": "d7.6", "nummer": "d7.6", "text": "Fehler und Diskrepanzen zu erfassen", "seite": 19 },
+            { "id": "d7.7", "nummer": "d7.7", "text": "Akzeptanztests bei Endnutzerinnen und Endnutzern durchzuführen", "seite": 19 },
+            { "id": "d7.8", "nummer": "d7.8", "text": "die Testergebnisse für das weitere Vorgehen zu dokumentieren", "seite": 19 }
+          ]
+        }
+      ]
+    }
+  ],
+  "haltungen": [
+    {
+      "id": "kommunikation",
+      "name": "Kommunikationsfähigkeit",
+      "herausforderungen": [
+        { "id": "kommunikation-1", "text": "Im Projektteam verhandeln, Projektziel definieren", "bereiche": ["a"] },
+        { "id": "kommunikation-2", "text": "Projektfortschritt aktiv kommunizieren", "bereiche": ["a", "b", "c", "d"] },
+        { "id": "kommunikation-3", "text": "Projektbeteiligte involvieren", "bereiche": ["a", "b", "c", "d"] }
+      ]
+    },
+    {
+      "id": "analyse",
+      "name": "Analysefähigkeit",
+      "herausforderungen": [
+        { "id": "analyse-1", "text": "Aufträge nach verschiedenen Kriterien analysieren", "bereiche": ["a", "b"] },
+        { "id": "analyse-2", "text": "Diverse Recherchemethoden professionell anwenden", "bereiche": ["a", "b"] }
+      ]
+    },
+    {
+      "id": "selbstaendigkeit",
+      "name": "Selbständigkeit / Verantwortungsbewusstsein",
+      "herausforderungen": [
+        { "id": "selbstaendigkeit-1", "text": "Budget und Zeitvorgaben einhalten", "bereiche": ["b", "c", "d"] },
+        { "id": "selbstaendigkeit-2", "text": "Projektbeteiligte im richtigen Moment einbeziehen / informieren", "bereiche": ["a", "b", "c", "d"] },
+        { "id": "selbstaendigkeit-3", "text": "Produkte laufend testen und verbessern", "bereiche": ["b", "c", "d"] }
+      ]
+    },
+    {
+      "id": "unternehmerisch",
+      "name": "Unternehmerisches Denken und Handeln",
+      "herausforderungen": [
+        { "id": "unternehmerisch-1", "text": "Produkte auf Nutzerbedürfnisse ausrichten", "bereiche": ["a", "b", "c"] },
+        { "id": "unternehmerisch-2", "text": "Produkte gegenüber Mitbewerbern erfolgreich platzieren", "bereiche": ["a"] }
+      ]
+    },
+    {
+      "id": "empathie",
+      "name": "Einfühlungsvermögen / Empathie",
+      "herausforderungen": [
+        { "id": "empathie-1", "text": "Mögliche Einschränkungen von Nutzerinnen und Nutzern berücksichtigen", "bereiche": ["a", "c", "d"] },
+        { "id": "empathie-2", "text": "Nutzerbedürfnisse analysieren und verstehen", "bereiche": ["a", "b", "c"] },
+        { "id": "empathie-3", "text": "Mentale Modelle verstehen und in die Prozesse einbeziehen", "bereiche": ["b", "c"] },
+        { "id": "empathie-4", "text": "Benutzerzentrierte Haltung einnehmen", "bereiche": ["b", "c", "d"] }
+      ]
+    },
+    {
+      "id": "innovation",
+      "name": "Innovation / Kreativität",
+      "herausforderungen": [
+        { "id": "innovation-1", "text": "Lösungsorientiert arbeiten / vernetzt denken", "bereiche": ["a", "b", "c", "d"] },
+        { "id": "innovation-2", "text": "Neue Strategien erarbeiten", "bereiche": ["a"] },
+        { "id": "innovation-3", "text": "Iterative Arbeitsweise anwenden", "bereiche": ["b", "c", "d"] }
+      ]
+    },
+    {
+      "id": "team",
+      "name": "Teamfähigkeit",
+      "herausforderungen": [
+        { "id": "team-1", "text": "Interdisziplinär arbeiten", "bereiche": ["a", "b", "c", "d"] },
+        { "id": "team-2", "text": "Inputs von Projektbeteiligten aufnehmen und umsetzen", "bereiche": ["a", "b", "c", "d"] }
+      ]
+    },
+    {
+      "id": "organisation",
+      "name": "Organisationsfähigkeit",
+      "herausforderungen": [
+        { "id": "organisation-1", "text": "Projekte strukturiert bearbeiten", "bereiche": ["a", "b", "c", "d"] }
+      ]
+    }
+  ],
+  "fachbegriffe": [
+    { "begriff": "User Experience (UX)", "definition": "Der Begriff User Experience (UX) bedeutet Nutzer- oder Nutzungserlebnis und umfasst alle Aspekte der Eindrücke eines Nutzers bei der Interaktion mit einem digitalen Produkt, einer digitalen Dienstleistung oder einer digitalen Umgebung.", "quelle": "Prüfungsordnung 1.21" },
+    { "begriff": "User Interface (UI)", "definition": "User Interface (UI) ist der Begriff für Benutzeroberflächen oder Benutzerschnittstellen, der die Art und Weise beschreibt, mit der ein Nutzer mit einem digitalen Produkt, einer digitalen Dienstleistung oder einer digitalen Umgebung in Kontakt tritt.", "quelle": "Prüfungsordnung 1.21" },
+    { "begriff": "User Stories", "definition": "Diese «Nutzergeschichten» sind ein wichtiges Werkzeug, um agile Projekte inhaltlich zu steuern; damit werden die Anforderungen der Kundinnen und Kunden an das Produkt beschrieben. Die User Stories beinhalten neben den Erwartungen an das zukünftige Produkt auch die Anforderungen an die technischen Lösungen.", "quelle": "Wegleitung, Bereich B, Kontext" },
+    { "begriff": "User Journey", "definition": "In User Journeys halten UX/UI-Designer den optimalen Weg fest, der die Nutzerinnen und Nutzer zum gewünschten Ziel führt.", "quelle": "Wegleitung, Bereich B, Kontext" },
+    { "begriff": "Scope", "definition": "Funktionaler Umfang für das digitale Produkt oder den Service. UX/UI-Designer halten ihn für die Entwickler fest.", "quelle": "Wegleitung, Bereich B und b5" },
+    { "begriff": "Informationsarchitektur", "definition": "Sinnvolle und zielführende Struktur der zu vermittelnden Inhalte. Ziel ist eine möglichst zielgruppengerechte und nutzerfreundliche Unterteilung und Darstellung der Inhalte, die in einem digitalen Produkt vermittelt werden.", "quelle": "Wegleitung, Bereich C" },
+    { "begriff": "Wireframes", "definition": "Grobe Darstellungen der grafischen Schnittstellen; diese machen die Interaktion zwischen Anwenderinnen und Anwendern und digitalem Produkt sichtbar.", "quelle": "Wegleitung, Bereich C" },
+    { "begriff": "Content Audit", "definition": "Inventar, das alle bestehenden Informationen und Inhalte zusammenfasst.", "quelle": "Wegleitung, a4" }
+  ],
+  "berufsbildungsglossar": [
+    { "begriff": "Berufsprüfung", "definition": "Die eidgenössische Berufsprüfung dient dazu, abschliessend zu prüfen, ob die Kandidatinnen und Kandidaten über die Kompetenzen verfügen, die zur Ausübung einer anspruchsvollen und verantwortungsvollen Berufstätigkeit erforderlich sind. Sie wird durchgeführt, wenn nach der Ausschreibung mindestens 10 Kandidatinnen und Kandidaten die Zulassungsbedingungen erfüllen, oder mindestens alle zwei Jahre.", "quelle": "Prüfungsordnung 1.1, 4.11" },
+    { "begriff": "Eidgenössischer Fachausweis", "definition": "Wer die Prüfung bestanden hat, erhält den eidgenössischen Fachausweis. Er wird auf Antrag der Prüfungskommission vom SBFI ausgestellt. Die Inhaberinnen und Inhaber sind berechtigt, den geschützten Titel «User Experience / User Interface Designer (UX/UI-Designer) mit eidgenössischem Fachausweis» zu führen; ihre Namen werden in ein vom SBFI geführtes Register eingetragen.", "quelle": "Prüfungsordnung 6.43, 7.11–7.13" },
+    { "begriff": "Trägerschaft", "definition": "Die Organisationen der Arbeitswelt, welche die Prüfung tragen: Swiss Graphic Designers, Schweizer Grafiker Verband und viscom. Die Trägerschaft ist für die ganze Schweiz zuständig und erlässt die Prüfungsordnung.", "quelle": "Prüfungsordnung, Ingress, 1.31–1.32" },
+    { "begriff": "Prüfungsordnung", "definition": "Von der Trägerschaft gestützt auf Artikel 28 Absatz 2 des Bundesgesetzes über die Berufsbildung erlassen; sie tritt mit der Genehmigung des SBFI in Kraft. Sie regelt Zweck und Berufsbild, Organisation, Zulassung, Durchführung, Beurteilung und Notengebung der Prüfung.", "quelle": "Prüfungsordnung, Ingress, 9.1" },
+    { "begriff": "Wegleitung", "definition": "Enthält ergänzende Informationen zur Prüfungsordnung und richtet sich an die Kandidatinnen und Kandidaten sowie an die Expertinnen und Experten. Die Prüfungskommission erlässt sie und aktualisiert sie periodisch. In ihrem Anhang steht das Qualifikationsprofil mit den Handlungskompetenzen und Leistungskriterien.", "quelle": "Wegleitung 1.1–1.2; Prüfungsordnung 2.21, 5.11" },
+    { "begriff": "Prüfungskommission", "definition": "Ihr sind alle Aufgaben im Zusammenhang mit der Fachausweiserteilung übertragen. Sie setzt sich paritätisch aus neun Mitgliedern zusammen, die von den Trägerverbänden für vier Jahre gewählt werden. Sie erlässt unter anderem die Wegleitung und entscheidet über die Zulassung zur Prüfung und über die Erteilung des Fachausweises.", "quelle": "Prüfungsordnung 2.11, 2.21" },
+    { "begriff": "Expertinnen und Experten", "definition": "Sie erstellen die Prüfungsaufgaben und die Prüfungsraster unter Anleitung der Prüfungskommission, nehmen die Prüfungen ab und halten die Ergebnisse schriftlich fest. Mindestens zwei Expertinnen oder Experten beurteilen die Prüfungsarbeiten und legen gemeinsam die Note fest.", "quelle": "Wegleitung 1.4; Prüfungsordnung 4.42–4.43" },
+    { "begriff": "Ausstand", "definition": "Dozentinnen und Dozenten der vorbereitenden Kurse, Verwandte sowie gegenwärtige und frühere Vorgesetzte, Mitarbeiterinnen und Mitarbeiter der Kandidatin oder des Kandidaten treten bei der Prüfung als Expertinnen und Experten und bei der Entscheidung über die Erteilung des Fachausweises in den Ausstand.", "quelle": "Prüfungsordnung 4.44, 4.52" },
+    { "begriff": "Zulassung", "definition": "Zur Prüfung wird zugelassen, wer über ein eidgenössisches Fähigkeitszeugnis aus der Grundbildung der Trägerschaft (Grafikerin/Grafiker EFZ, Polygrafin/Polygraf EFZ, Interactive Media Designer EFZ) und mindestens 2 Jahre einschlägige Berufserfahrung nach dem Abschluss verfügt; oder über ein eidgenössisches Fähigkeitszeugnis oder eine gleichwertige Qualifikation und mindestens 6 Jahre einschlägige Berufserfahrung; oder über einen Abschluss der Tertiärstufe oder eine gleichwertige Qualifikation und mindestens 3 Jahre einschlägige Berufserfahrung.", "quelle": "Prüfungsordnung 3.31" },
+    { "begriff": "Nachteilsausgleich", "definition": "Bei Einschränkungen und Behinderungen kann ein Nachteilsausgleich, soweit begründet und zumutbar, schriftlich, spätestens zusammen mit der Prüfungsanmeldung beantragt werden. Die Prüfungskommission prüft und entscheidet in derartigen Fällen individuell und im Sinne der Gleichstellung.", "quelle": "Wegleitung 2.13" },
+    { "begriff": "Projektarbeit", "definition": "Prüfungsteil 1, schriftlich, vorgängig erstellt und dreifach gewichtet. Die Kandidatinnen und Kandidaten entwickeln ein digitales interaktives Produkt oder einen Service. Das Thema ist frei wählbar; sämtliche Handlungskompetenzbereiche müssen nachvollziehbar ersichtlich sein. Erwartet wird ein funktionsfähiger interaktiver Prototyp (High Fidelity-Prototyp). Die Projektarbeit ist eine Einzelarbeit.", "quelle": "Prüfungsordnung 5.11; Merkblatt 2.1, 2.3, 2.5" },
+    { "begriff": "Präsentation", "definition": "Prüfungsteil 2, mündlich, 20 Minuten, einfach gewichtet. Die Kandidatinnen und Kandidaten präsentieren die Projektarbeit und erläutern deren Potential: Ausgangslage, methodische Vorgehensweise, Präsentation des Prototyps und Schlussfolgerungen.", "quelle": "Prüfungsordnung 5.11; Merkblatt 3.1" },
+    { "begriff": "Fachgespräch", "definition": "Prüfungsteil 3, mündlich, 40 Minuten, doppelt gewichtet, im Anschluss an die Präsentation. Die Kandidatinnen und Kandidaten beantworten Fragen der Expertinnen und Experten zu allen Aspekten der Projektarbeit und zur Präsentation. Eine Expertin oder ein Experte führt das Gespräch, eine zweite Person protokolliert.", "quelle": "Prüfungsordnung 5.11; Merkblatt 4.1–4.2" },
+    { "begriff": "Exposé", "definition": "Ein Exposé entspricht einem Grobkonzept; es ist der erste Schritt zum Verfassen einer Projektarbeit. Es konkretisiert und umreisst das Projektthema und ist Leitfaden und Orientierungshilfe während der Erarbeitung. Es umfasst Projektziel, Beschreibung der Ausgangslage, Projektinhalt und Prozessbeschreibung (Strukturierung, Zeitmanagement, Testkonzept), höchstens eine Seite A4 (2500 Zeichen). Es wird mit der Anmeldung eingereicht und von der Prüfungskommission validiert.", "quelle": "Merkblatt 2.2; Wegleitung 3.1" },
+    { "begriff": "Eigenständigkeitserklärung", "definition": "Wird der Projektarbeit beigelegt. Mit ihr bestätigen die Kandidierenden, dass sie die Arbeit selbständig verfasst und keine anderen als die angegebenen Quellen und Hilfsmittel verwendet haben.", "quelle": "Merkblatt 2.5" },
+    { "begriff": "Leistungskriterien", "definition": "Die in den Handlungskompetenzbereichen aufgeführten Leistungskriterien definieren Inhalt und Niveau der Prüfungen.", "quelle": "Wegleitung 3.4" },
+    { "begriff": "Bestehen der Prüfung", "definition": "Die Prüfung ist bestanden, wenn die Gesamtnote mindestens 4.0 beträgt und die Note der Projektarbeit nicht unter 4.0 liegt. Die Gesamtnote ist das gewichtete Mittel der Prüfungsteile, auf eine Dezimalstelle gerundet; bewertet wird mit Noten von 6 bis 1. Wer nicht besteht, kann die Prüfung zweimal wiederholen, und zwar nur die ungenügenden Prüfungsteile.", "quelle": "Prüfungsordnung 6.23, 6.3, 6.41, 6.51–6.52" }
+  ]
+}

@@ -17,11 +17,13 @@ use Illuminate\Support\Carbon;
  *
  * @property string $id
  * @property int $nummer
+ * @property string $bildungsplan
  * @property int $besitzer_id
  * @property string $titel
  * @property string $beschrieb
  * @property array<string, string>|null $kriterien
  * @property list<string> $ziele
+ * @property list<string>|null $herausforderungen
  * @property bool $im_curriculum
  * @property int $version
  * @property int|null $gesperrt_von
@@ -29,7 +31,7 @@ use Illuminate\Support\Carbon;
  * @property-read User $besitzer
  * @property-read User|null $sperrer
  */
-#[Fillable(['id', 'titel', 'beschrieb', 'kriterien', 'ziele'])]
+#[Fillable(['id', 'bildungsplan', 'titel', 'beschrieb', 'kriterien', 'ziele', 'herausforderungen'])]
 class Kurs extends Model
 {
     /** @use HasFactory<KursFactory> */
@@ -38,16 +40,35 @@ class Kurs extends Model
     /** So lange gilt eine Sperre ohne Erneuerung (ADR 0003). */
     public const SPERRE_SEKUNDEN = 120;
 
-    /** Schlüssel der Beurteilungskriterien; die Bezeichnungen stehen im Frontend (src/lib/kriterien.js). */
-    public const KRITERIEN = ['entwicklung', 'gestaltungskonzept', 'umsetzung', 'vermittlung'];
-
     protected $table = 'kurse';
 
     protected $attributes = ['im_curriculum' => false, 'version' => 1];
 
+    /** @return list<string> Ids aller Bildungspläne. */
+    public static function bildungsplaene(): array
+    {
+        return array_keys(config('bildungsplaene.plaene'));
+    }
+
+    /** Der Bildungsplan, zu dem ein Kurs ohne Angabe gehört. */
+    public static function vorgabe(): string
+    {
+        return config('bildungsplaene.vorgabe');
+    }
+
     /**
-     * Vergibt die nächste Nummer. Legen zwei Personen im selben Augenblick einen Kurs an, scheitert
-     * eine der beiden am eindeutigen Index; der Browser versucht es mit der nächsten Änderung erneut.
+     * Schlüssel der Beurteilungskriterien eines Bildungsplans; die Bezeichnungen stehen in daten/<id>.json.
+     *
+     * @return list<string>
+     */
+    public static function kriterienSchluessel(string $bildungsplan): array
+    {
+        return config("bildungsplaene.plaene.{$bildungsplan}", []);
+    }
+
+    /**
+     * Vergibt die nächste Nummer. Legen zwei Anfragen im selben Augenblick einen Kurs an, scheitert
+     * eine der beiden am eindeutigen Index; KursController::anlegen() versucht es dann erneut.
      */
     protected static function booted(): void
     {
@@ -62,6 +83,7 @@ class Kurs extends Model
             'nummer' => 'integer',
             'kriterien' => 'array',
             'ziele' => 'array',
+            'herausforderungen' => 'array',
             'im_curriculum' => 'boolean',
             'version' => 'integer',
             'gesperrt_bis' => 'datetime',
@@ -124,14 +146,14 @@ class Kurs extends Model
     }
 
     /**
-     * Alle Beurteilungskriterien mit Text, fehlende leer; unbekannte Schlüssel fallen weg.
+     * Alle Beurteilungskriterien des Bildungsplans mit Text, fehlende leer; unbekannte Schlüssel fallen weg.
      *
      * @param  array<string, string|null>|null  $kriterien
      * @return array<string, string>
      */
-    public static function kriterienVon(?array $kriterien): array
+    public static function kriterienVon(?array $kriterien, string $bildungsplan): array
     {
-        return collect(self::KRITERIEN)
+        return collect(self::kriterienSchluessel($bildungsplan))
             ->mapWithKeys(fn (string $schluessel) => [$schluessel => (string) ($kriterien[$schluessel] ?? '')])
             ->all();
     }
@@ -139,9 +161,12 @@ class Kurs extends Model
     /** Ob ein Kurs nur den leeren Anfangsstand hat, den die Anwendung von sich aus anlegt. */
     public static function istLeer(array $daten): bool
     {
+        $bildungsplan = $daten['bildungsplan'] ?? self::vorgabe();
+
         return in_array(trim($daten['titel'] ?? ''), ['', 'Neuer Kurs'], true)
             && trim($daten['beschrieb'] ?? '') === ''
-            && trim(implode('', self::kriterienVon($daten['kriterien'] ?? null))) === ''
-            && ($daten['ziele'] ?? []) === [];
+            && trim(implode('', self::kriterienVon($daten['kriterien'] ?? null, $bildungsplan))) === ''
+            && ($daten['ziele'] ?? []) === []
+            && ($daten['herausforderungen'] ?? []) === [];
     }
 }

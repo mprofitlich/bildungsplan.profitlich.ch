@@ -1,6 +1,6 @@
 <script>
   import { fassung } from './fassung.svelte.js';
-  import { arbeitsphasen, bereiche, wortlaut } from './bildungsplan.js';
+  import { arbeitsphasen, begriff, bereiche, wortlaut } from './bildungsplan.js';
 
   /**
    * Die Übersicht der Handlungskompetenzen aus Kapitel 3.2 des Bildungsplans.
@@ -22,7 +22,7 @@
       <span class="marke" style:background={phase.farbe} title={phase.name}></span>
     {/each}
     {#if zahl > 0}
-      <span class="anzahl" title="{zahl} Leistungsziele {bezug}">{zahl}</span>
+      <span class="anzahl" title="{zahl} {zahl === 1 ? begriff.einzahl : begriff.mehrzahl} {bezug}">{zahl}</span>
     {/if}
   </span>
   <span class="name">{wortlaut(kompetenz, fassung.id).titel}</span>

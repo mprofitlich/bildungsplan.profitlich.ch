@@ -20,6 +20,8 @@ export const fassung = $state({ id: laden() });
 
 $effect.root(() => {
   $effect(() => {
+    // Ein Bildungsplan ohne Fassungen überschreibt nicht die Wahl, die im anderen getroffen wurde.
+    if (fassungen.length === 0) return;
     try {
       localStorage.setItem(SCHLUESSEL, fassung.id);
     } catch {

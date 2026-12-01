@@ -13,13 +13,26 @@
   import Styleguide from './lib/ostereier/Styleguide.svelte';
   import Uebersicht from './lib/Uebersicht.svelte';
   import { abgleich } from './lib/abgleich.svelte.js';
-  import { ansichtAus, folgen, kursZu, pfad } from './lib/adresse.js';
-  import { quelle } from './lib/bildungsplan.js';
+  import { ansichtAus, folgen, kursZu, pfad, startseite } from './lib/adresse.js';
+  import { PLAENE, begriff, ostereier, plan, quelle } from './lib/bildungsplan.js';
   import { hinweise, styleguide } from './lib/hinweise.svelte.js';
   import { abmelden, konto } from './lib/konto.svelte.js';
   import { aktiverKurs, zustand } from './lib/kurse.svelte.js';
 
-  const stand = new Intl.DateTimeFormat('de-CH', { dateStyle: 'long' }).format(new Date(quelle.stand));
+  const datum = (iso) => new Intl.DateTimeFormat('de-CH', { dateStyle: 'long' }).format(new Date(iso));
+  // Undatierte Quellen nennen das Datum, an dem sie abgerufen wurden.
+  const stand = quelle.stand ? `vom ${datum(quelle.stand)}` : `undatiert, abgerufen am ${datum(quelle.abgerufen)}`;
+
+  // Der Server kennt die Namen der Bildungspläne nicht; den Titel des Tabs setzt deshalb erst die Anwendung.
+  document.title = `Bildungsplan ${plan.name}`;
+
+  /** @type {HTMLDetailsElement} */
+  let planwahl = $state();
+
+  /** Schliesst die Wahl des Bildungsplans bei einem Klick daneben. */
+  function planwahlSchliessen(event) {
+    if (planwahl?.open && !planwahl.contains(event.target)) planwahl.open = false;
+  }
 
   /**
    * Ansicht zur Adresse im Browser; macht einen Kurs in der Adresse zum aktiven.
@@ -38,7 +51,7 @@
     }
     if (ziel === 'curriculum' && !konto.ich) ziel = 'meine-kurse';
     // Das Ei bleibt nach dem Neuladen versteckt, auch für den, der die Adresse kennt.
-    if (ziel === 'styleguide' && !styleguide.frei) ziel = 'kompetenzen';
+    if (ziel === 'styleguide' && (!styleguide.frei || !ostereier)) ziel = 'kompetenzen';
     history.replaceState(null, '', pfad(ziel, aktiverKurs()) + location.search + location.hash);
     return ziel;
   }
@@ -137,6 +150,7 @@
 
 <svelte:window
   onpopstate={() => (ansicht = ausAdresse())}
+  onclick={planwahlSchliessen}
   onpointermove={aufwecken}
   onpointerdown={aufwecken}
   onkeydown={aufwecken}
@@ -147,8 +161,27 @@
 <header>
   <div class="innen">
     <div>
-      <h1>Bildungsplan Grafikerin/Grafiker EFZ</h1>
-      <p class="quelle">{quelle.titel}, vom {stand}</p>
+      <div class="titel">
+        <h1>Bildungsplan {plan.name}</h1>
+        <!-- Ein Wechsel lädt die Seite neu (ADR 0004); die Links sind deshalb gewöhnliche Links. -->
+        <details class="planwahl" bind:this={planwahl}>
+          <summary aria-label="Bildungsplan wechseln" title="Bildungsplan wechseln">
+            <svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true">
+              <path d="M1.5 4l4.5 4.5L10.5 4" fill="none" stroke="currentColor" stroke-width="2" />
+            </svg>
+          </summary>
+          <ul>
+            {#each PLAENE as eintrag (eintrag.id)}
+              <li>
+                <a href={startseite(eintrag.id)} aria-current={eintrag.id === plan.id ? 'page' : undefined}
+                  >{eintrag.name}</a
+                >
+              </li>
+            {/each}
+          </ul>
+        </details>
+      </div>
+      <p class="quelle">{quelle.titel}, {stand}</p>
     </div>
     <p class="konto">
       {#if konto.ich}
@@ -227,7 +260,9 @@
         onclick={(event) => folgen(event, () => (ansicht = 'kurs'))}
       >
         Kurs: {kurs.titel || 'ohne Titel'}
-        <span class="zahl" title="{kurs.ziele.length} Leistungsziele">{kurs.ziele.length}</span>
+        <span class="zahl" title="{kurs.ziele.length} {kurs.ziele.length === 1 ? begriff.einzahl : begriff.mehrzahl}"
+          >{kurs.ziele.length}</span
+        >
       </a>
     </nav>
     <!-- Die Reiter stehen nebeneinander; zwei Pfeile zugleich lägen übereinander, deshalb nacheinander. -->
@@ -279,7 +314,7 @@
 <Erklaerung />
 <Neuigkeiten onhilfe={() => (ansicht = 'hilfe')} />
 
-{#if ruhend}
+{#if ruhend && ostereier}
   <Banane onweg={bananeWeg} />
 {/if}
 
@@ -369,6 +404,73 @@
   h1 {
     margin: 0;
     font-size: 1.25rem;
+  }
+
+  .titel {
+    display: flex;
+    gap: var(--abstand-klein);
+    align-items: center;
+  }
+
+  /* Die Liste liegt über Menü und Inhalt, wie ein Auswahlmenü. */
+  .planwahl {
+    position: relative;
+  }
+
+  .planwahl summary {
+    display: grid;
+    place-items: center;
+    width: 1.75rem;
+    height: 1.75rem;
+    list-style: none;
+    cursor: pointer;
+    border: 1px solid transparent;
+  }
+
+  .planwahl summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .planwahl summary:hover,
+  .planwahl[open] summary {
+    border-color: var(--grundton-text);
+  }
+
+  .planwahl[open] svg {
+    transform: rotate(180deg);
+  }
+
+  .planwahl ul {
+    position: absolute;
+    top: calc(100% + var(--abstand-klein));
+    left: 0;
+    z-index: 5;
+    min-width: max-content;
+    margin: 0;
+    padding: var(--abstand-klein) 0;
+    list-style: none;
+    background: var(--grund);
+    border: 1px solid var(--linie);
+    box-shadow: 0 0.25rem 1rem color-mix(in srgb, var(--text) 15%, transparent);
+  }
+
+  .planwahl a {
+    display: block;
+    padding: var(--abstand-klein) var(--abstand);
+    color: var(--text);
+    text-decoration: none;
+  }
+
+  .planwahl a:hover {
+    background: var(--flaeche);
+  }
+
+  .planwahl a[aria-current='page'] {
+    font-weight: 600;
+  }
+
+  .planwahl :focus-visible {
+    outline-color: var(--grundton-text);
   }
 
   .quelle {

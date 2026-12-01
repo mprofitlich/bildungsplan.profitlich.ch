@@ -1,6 +1,6 @@
 # Korrekturen und Abweichungen
 
-Das Tool zeigt den Bildungsplan in zwei Fassungen: «SGD/SGV» ist der offizielle Bildungsplan vom 1. Januar 2023, «Graphic Design Workflow» die Broschüre von Tobias Klauser und Felix Pfäffli zum [Graphic Design Workflow](https://graphicdesignworkflow.ch/). Diese Datei hält fest, was an beiden Quellen bereinigt ist und worin sie sich danach noch unterscheiden. Ermittelt ist beides durch einen Wort-für-Wort-Vergleich aller Leistungsziele, Titel und Beschreibungen.
+Das Tool zeigt den Bildungsplan in zwei Fassungen: «SGD/SGV» ist der offizielle Bildungsplan vom 1. Januar 2023, «Graphic Design Workflow» die Broschüre von Tobias Klauser und Felix Pfäffli zum [Graphic Design Workflow](https://graphicdesignworkflow.ch/). Diese Datei hält fest, was an beiden Quellen bereinigt ist und worin sie sich danach noch unterscheiden; Abschnitt 3 dasselbe für UX/UI-Designer FA. Ermittelt ist beides durch einen Wort-für-Wort-Vergleich aller Leistungsziele, Titel und Beschreibungen.
 
 ## 1. Vereinheitlicht und korrigiert
 
@@ -82,3 +82,42 @@ Zu f1.2: Im Bildungsplan steht das Ziel «formulieren anhand der Erkenntnisse ih
 | --- | --- | --- |
 | e9 | … ein Gestaltungskonzept, das auf der Kommunikationsstrategie basiert und das ein konsequentes medienübergreifendes Zusammenspiel der Gestaltungselemente beinhaltet. … geeignete Mittel zur Visualisierung … | … und das medienübergreifende Zusammenspiel der Gestaltungselemente aufzeigt. … geeignete Mittel zur Veranschaulichung … |
 | f5 | Grafikerinnen und Grafiker planen, koordinieren und begleiten den gesamten Produktionsprozess. | Grafikerinnen und Grafiker koordinieren und begleiten den gesamten Produktionsprozess. |
+
+## 3. UX/UI-Designer FA
+
+Die Datenbasis `daten/ux-ui-designer.json` folgt der Wegleitung. Ermittelt ist die Liste durch einen Abgleich aller Leistungskriterien, Herausforderungen, Beschreibungen und Kontexte mit dem Text der PDF.
+
+### Konventionen des Tools
+
+- **Nummern der Leistungskriterien:** Die Wegleitung zählt die Leistungskriterien als Aufzählungspunkte ohne Nummer auf. Das Tool nummeriert sie je Handlungskompetenz in der Reihenfolge der Wegleitung: Der dritte Punkt unter a4 ist `a4.3`.
+- **Herausforderungen** haben nur eine interne Id und keine sichtbare Nummer; die Wegleitung nennt sie «exemplarisch, nicht abschliessend».
+- **Beurteilungskriterien** folgen der Gliederung der Projektarbeit im Merkblatt (2.3, 3, 4): Analyse, Konzept und Lösungsansatz, Ausarbeitung, Präsentation und Fachgespräch ([ADR 0004](adr/0004-mehrere-bildungsplaene.md)).
+- **Stand:** Wegleitung und Merkblatt sind undatiert («vom», «Version vom»). Das Tool nennt stattdessen das Abrufdatum 30. November 2026. Die Prüfungsordnung ist ebenfalls undatiert; ihr Datum, 16. Mai 2022, nennt die Wegleitung (1.1).
+
+### Korrigiert
+
+| Stelle | Quelle | Im Tool |
+| --- | --- | --- |
+| Kontext Bereich A | Schlusssatz doppelt, der zweite ohne Verb | einmal |
+| Beschreibung Bereich B | «User Storys» | «User Stories», wie überall sonst |
+| Kontext Bereich D | «frühzeitig zu erkennen ob» | Komma vor «ob» |
+| Titel b2 | «ganzheitliches» (S. 13) | «Ganzheitliches», wie in der Übersicht S. 7 |
+| Titel b3 | «Anwender*innen» (S. 13), «Anwender/innen» (S. 7) | «Anwender/innen» |
+| a1.6 | «zu klären um daraus» | Komma vor «um» |
+| a2.9 | «zu Nutzertypen, Nutzerverhalten und Nutzerbedürfnisse» | «… Nutzerbedürfnissen» |
+| a4.3 | «die Mängel … dokumentieren» | «… zu dokumentieren» |
+| a4.5 | «alle bestehende Informationen» | «alle bestehenden Informationen» |
+| b3.2 | «Anwendungzenarien» | «Anwendungsszenarien» |
+| b5.2 | «Minimal Viable Product» | «Minimum Viable Product» |
+| d6.6 | «Frontend Entwickler» | «Frontend-Entwickler» |
+| d7.1 | «Entwicklerinnnen» | «Entwicklerinnen» |
+| d7.7 | «bei Endnutzerinnen und Endnutzer durchführen» | «… Endnutzern durchzuführen» |
+
+Dazu kommen Trennungen am Zeilenende wie «ab-zudecken» oder «Interaktionsele-mente». Sonst ist der Wortlaut unverändert, auch «Potential» neben «Potenzial» und «Look-and-feel» neben «Look-and-Feel».
+
+### Widersprüche zwischen den Dokumenten
+
+| Thema | Wegleitung | Merkblatt / Prüfungsordnung | Im Tool |
+| --- | --- | --- | --- |
+| Inhalt des Exposés | Projektziel, Projektinhalt, Prozessbeschreibung, Abgrenzung des Projektumfanges (3.1) | Projektziel, Ausgangslage, Projektinhalt, Prozessbeschreibung (Merkblatt 2.2) | Glossar nach Merkblatt |
+| Gesamtnote | «das Mittel aus den Noten der einzelnen Prüfungsteile» (3.5) | «das gewichtete Mittel» (Prüfungsordnung 6.23) | Glossar nach Prüfungsordnung |

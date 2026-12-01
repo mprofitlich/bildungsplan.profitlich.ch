@@ -1,6 +1,6 @@
 <script>
   import { fassung } from './fassung.svelte.js';
-  import { gegenstueck, lernortName, wortlaut } from './bildungsplan.js';
+  import { gegenstueck, lernortName, lernorte, taxonomiestufen, wortlaut } from './bildungsplan.js';
   import { getroffen } from './hervorhebung.js';
   import { aktiverKurs, enthaelt, nurLesen, zielUmschalten } from './kurse.svelte.js';
   import Stufe from './Stufe.svelte';
@@ -15,14 +15,19 @@
   const gesperrt = $derived(nurLesen(aktiverKurs()));
 </script>
 
-<li class:im-kurs={imKurs}>
+<!-- Bildungspläne ohne Lernorte und Taxonomiestufen (UX/UI) haben nur Nummer, Text und Knopf. -->
+<li class:im-kurs={imKurs} class:schlank={lernorte.length === 0}>
   <span class="nummer"
     ><svelte:element this={getroffen(ziel.nummer, suche) ? 'mark' : 'span'}
       >{ziel.nummer[0]}<span class="ziffer">{ziel.nummer.slice(1)}</span></svelte:element
     ></span
   >
-  <Stufe stufe={ziel.stufe} />
-  <span class="ort">{lernortName(ziel.lernort)}</span>
+  {#if taxonomiestufen.length > 0}
+    <Stufe stufe={ziel.stufe} />
+  {/if}
+  {#if lernorte.length > 0}
+    <span class="ort">{lernortName(ziel.lernort)}</span>
+  {/if}
   <div class="inhalt">
     <p><Text text={ziel.text} {suche} /></p>
     {#if hinweis}
@@ -58,6 +63,10 @@
     padding: var(--abstand) 0 var(--abstand) calc(var(--abstand) - 3px);
     border-top: 1px solid var(--linie);
     border-left: 3px solid transparent;
+  }
+
+  li.schlank {
+    grid-template-columns: 3.25rem 1fr 7.5rem;
   }
 
   /* Ziele im aktiven Kurs tragen links einen Strich, wie der aktive Kurs in «Meine Kurse». */
@@ -103,7 +112,8 @@
   }
 
   @media (max-width: 40rem) {
-    li {
+    li,
+    li.schlank {
       grid-template-columns: auto auto 1fr;
       gap: var(--abstand-klein) var(--abstand);
     }

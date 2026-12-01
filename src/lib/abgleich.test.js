@@ -50,3 +50,12 @@ describe('aenderungen', () => {
     expect(gelesen).toBe(true);
   });
 });
+
+describe('inhalt', () => {
+  it('zählt geänderte Herausforderungen als Änderung, fehlende wie leere', () => {
+    const vorher = { ...kurs('a'), herausforderungen: [] };
+    const gespeichert = new Map([['a', inhalt(kurs('a'))]]);
+    expect(aenderungen([vorher], gespeichert).geaendert).toEqual([]);
+    expect(aenderungen([{ ...vorher, herausforderungen: ['team-1'] }], gespeichert).geaendert).toEqual(['a']);
+  });
+});

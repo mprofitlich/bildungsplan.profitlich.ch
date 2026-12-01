@@ -1,6 +1,14 @@
 import { describe, expect, it } from 'vitest';
 import { ziel } from './bildungsplan.js';
-import { summeJeKompetenz } from './curriculum.js';
+import { kurseJeHerausforderung, summeJeKompetenz } from './curriculum.js';
+
+describe('kurseJeHerausforderung', () => {
+  it('zählt Kurse je Herausforderung und führt nicht gewählte mit null', () => {
+    const alle = [{ id: 'team-1' }, { id: 'team-2' }];
+    const kurse = [{ herausforderungen: ['team-1'] }, { herausforderungen: ['team-1'] }, {}];
+    expect(kurseJeHerausforderung(kurse, alle)).toEqual({ 'team-1': 2, 'team-2': 0 });
+  });
+});
 
 describe('summeJeKompetenz', () => {
   it('zählt ein Ziel in mehreren Kursen mehrfach', () => {
