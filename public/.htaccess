@@ -14,6 +14,13 @@
     RewriteRule .* - [E=HTTP_X_XSRF_TOKEN:%{HTTP:X-XSRF-Token}]
 
     # Redirect Trailing Slashes If Not A Folder...
+    # Hinter einem Proxy, der TLS beendet (ddev-Router), hält Apache die Anfrage
+    # für http und leitete sonst auf http um; das Schema kommt dann vom Proxy.
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteCond %{HTTP:X-Forwarded-Proto} =https
+    RewriteCond %{REQUEST_URI} (.+)/$
+    RewriteRule ^ https://%{HTTP_HOST}%1 [L,R=301]
+
     RewriteCond %{REQUEST_FILENAME} !-d
     RewriteCond %{REQUEST_URI} (.+)/$
     RewriteRule ^ %1 [L,R=301]
