@@ -1,6 +1,6 @@
 <script>
   import { fassung } from './fassung.svelte.js';
-  import { arbeitsphasen, bereiche, wortlaut } from './bildungsplan.js';
+  import { arbeitsphasen, bereiche, satzanfang, wortlaut } from './bildungsplan.js';
   import Text from './Text.svelte';
   import Ziel from './Ziel.svelte';
 
@@ -56,6 +56,9 @@
       <h3><span class="kennung"
           >{gruppe.kompetenz.id[0]}<span class="ziffer">{gruppe.kompetenz.id.slice(1)}</span></span
         > <Text text={gruppe.kompetenz.titel} {suche} /></h3>
+      {#if satzanfang}
+        <p class="satzanfang">{satzanfang} …</p>
+      {/if}
     </header>
     {#if gruppe.kompetenz.beschreibung}
       <p class="beschreibung"><Text text={gruppe.kompetenz.beschreibung} {suche} /></p>
@@ -109,6 +112,12 @@
 
   .phasen li {
     color: color-mix(in oklch, var(--phase) 80%, var(--text));
+  }
+
+  /* Die Ziele setzen diesen Satz fort; er klebt mit dem Kopf, damit er beim Scrollen über ihnen bleibt. */
+  .satzanfang {
+    margin: var(--abstand-klein) 0 0;
+    color: var(--text-leise);
   }
 
   .beschreibung,

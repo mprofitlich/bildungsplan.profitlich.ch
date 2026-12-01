@@ -132,6 +132,10 @@ describe('erstelle für UX/UI-Designer FA', () => {
     expect(ux.begriff.mehrzahl).toBe('Leistungskriterien');
   });
 
+  it('führt den Satzanfang, den jedes Leistungskriterium fortsetzt', () => {
+    expect(ux.satzanfang).toBe('UX/UI-Designer sind fähig,');
+  });
+
   it('kennt weder Lernorte noch Taxonomiestufen, Arbeitsphasen oder Fassungen', () => {
     expect([ux.lernorte, ux.taxonomiestufen, ux.arbeitsphasen, ux.fassungen]).toEqual([[], [], [], []]);
     expect(ux.gegenstueck(ux.ziel('a1.1'))).toBeUndefined();
@@ -152,5 +156,9 @@ describe('erstelle für Grafiker', () => {
   it('nennt die unterste Ebene Leistungsziele und hat keine Haltungen', () => {
     expect(begriff.mehrzahl).toBe('Leistungsziele');
     expect(erstelle(planAus('/')).herausforderungen).toEqual([]);
+  });
+
+  it('hat keinen Satzanfang, die Leistungsziele stehen für sich', () => {
+    expect(erstelle(planAus('/')).satzanfang).toBe('');
   });
 });

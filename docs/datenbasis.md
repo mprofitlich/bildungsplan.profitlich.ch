@@ -120,7 +120,7 @@ berufsbildungsglossar[]   begriff, definition, quelle
 ```
 
 - `id` und `nummer` eines Leistungskriteriums sind gleich, etwa `a4.3`; vergeben vom Tool, siehe [abweichungen.md](abweichungen.md#konventionen-des-tools).
-- `text` setzt den `satzanfang` fort und endet ohne Punkt, wie in der Wegleitung.
+- `text` setzt den `satzanfang` fort und endet ohne Punkt, wie in der Wegleitung. Der Satzanfang steht im klebenden Kopf jeder Handlungskompetenz über ihren Leistungskriterien.
 - `beschreibung` und `kontext` gehören zum Bereich, nicht zur Handlungskompetenz. Absätze sind durch eine Leerzeile getrennt.
 - `ergaenzung` enthält die Stichworte der Spalte «Ergänzung zu Handlungskompetenzen», etwa «Statistik» bei a2; meist leer.
 - `bereiche` einer Herausforderung nennt die Bereiche, die die Wegleitung auf S. 20 ankreuzt. Gewählt wird sie im Kurs unabhängig davon.

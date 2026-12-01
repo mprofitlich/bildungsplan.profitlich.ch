@@ -155,6 +155,12 @@ export function erstelle(daten) {
     /** Beispiel im leeren Suchfeld, etwa «Moodboard oder b1.1». */
     suchbeispiel: daten.suchbeispiel,
 
+    /**
+     * Anfang des Satzes, den jedes Ziel fortsetzt, etwa «UX/UI-Designer sind fähig,»; leer, wenn
+     * die Ziele für sich stehen.
+     */
+    satzanfang: daten.satzanfang ?? '',
+
     // Die Ostereier spielen mit Begriffen aus dem Grafikatelier; bei UX/UI gibt es keine.
     ostereier: daten.id === 'grafiker',
 
@@ -315,6 +321,7 @@ export const {
   quelle,
   begriff,
   suchbeispiel,
+  satzanfang,
   ostereier,
   bereiche,
   taxonomiestufen,
